@@ -3,7 +3,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import logo from "../../assets/img/logo.png";
 import signature from "../../assets/img/signature.jpeg";
 import CumulativeAnalysis from "../components/ui/CumulativeAnalysis";
-import { getDispositionRatingLabel } from "../utils/dispositionRatings";
 
 const Cell = ({ children, bold, center, colSpan, rowSpan, className = "" }) => (
   <td
@@ -20,12 +19,13 @@ const Cell = ({ children, bold, center, colSpan, rowSpan, className = "" }) => (
   </td>
 );
 
-const Th = ({ children, rowSpan, colSpan, className = "" }) => (
+const Th = ({ children, rowSpan, colSpan, className = "", left = false }) => (
   <th
     rowSpan={rowSpan}
     colSpan={colSpan}
     className={[
-      "border border-black px-1 py-1 text-[11px] font-bold text-center leading-tight bg-white",
+      "border border-black px-1 py-1 text-[11px] font-bold leading-tight bg-[#10477f] text-white",
+      left ? "text-left" : "text-center",
       className,
     ].join(" ")}
   >
@@ -47,15 +47,14 @@ function getAge(dob) {
   return age;
 }
 
-// Derive final grade letter from average score
-function getFinalGrade(avg) {
+function getFinalRemark(avg) {
   const n = Number(avg);
-  if (n >= 80) return "A";
-  if (n >= 70) return "B";
-  if (n >= 60) return "C";
-  if (n >= 50) return "D";
-  if (n >= 40) return "E";
-  return "F";
+  if (n >= 85) return "EXCELLENT";
+  if (n >= 70) return "V. GOOD";
+  if (n >= 60) return "GOOD";
+  if (n >= 50) return "AVERAGE";
+  if (n >= 40) return "FAIR";
+  return "POOR";
 }
 
 export default function BellaReportCard() {
@@ -159,219 +158,227 @@ export default function BellaReportCard() {
   // Dispositions — backend stores as { label, rating }
   const affective   = result.affectiveDispositions      ?? [];
   const psychomotor = result.psychomotorDispositions     ?? [];
-  const inclusive   = result.inclusiveLearningActivities ?? [];
-
   const noOfSubjects  = subjects.filter(s => !s.isHeader).length;
-  const finalGrade    = getFinalGrade(result.average);
+  const finalGrade    = getFinalRemark(result.average);
+  const termName = {
+    "1st Term": "FIRST TERM",
+    "2nd Term": "SECOND TERM",
+    "3rd Term": "THIRD TERM",
+  }[result.term] ?? result.term?.toUpperCase() ?? "";
+  const ratingKeys = [
+    { label: "EXCELLENT", rating: 5 },
+    { label: "HIGH LEVEL", rating: 4 },
+    { label: "ACCEPTABLE", rating: 3 },
+    { label: "MINIMAL REGARD", rating: 2 },
+    { label: "NO REGARD", rating: 1 },
+  ];
 
   // Student name — backend populates either `name` (single field) or firstName/lastName
   const studentName = student.name
     ?? `${student.firstName ?? ""} ${student.lastName ?? ""}`.trim();
 
   return (
-    <div className="min-h-screen bg-gray-100 py-6 px-2 print:bg-white print:py-0">
+    <div className="min-h-screen bg-gray-100 px-2 py-6 print:bg-white print:p-0">
+      <style>{`
+        @page { size: A4 portrait; margin: 5mm; }
+        @media print {
+          html, body { margin: 0; padding: 0; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          .report-card { width: 100% !important; box-shadow: none !important; }
+        }
+      `}</style>
 
-      {/* Controls — hidden on print */}
-      <div className="flex justify-between items-center mb-4 print:hidden" style={{ maxWidth: "720px", margin: "0 auto 16px" }}>
-        <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-800 flex items-center gap-1">
+      <div className="mx-auto mb-4 flex max-w-[760px] justify-between print:hidden">
+        <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-800">
           ← Back to Results
         </button>
-        <button onClick={() => window.print()} className="px-4 py-2 bg-purple-700 text-white text-sm rounded hover:bg-purple-800">
+        <button onClick={() => window.print()} className="rounded bg-[#10477f] px-4 py-2 text-sm text-white hover:bg-[#0b3763]">
           Print / Save PDF
         </button>
       </div>
       {brandingError && (
-        <p className="text-center text-xs text-amber-700 mb-2 print:hidden">
+        <p className="mb-2 text-center text-xs text-amber-700 print:hidden">
           Report-card stamp/signature could not be loaded: {brandingError}
         </p>
       )}
 
-      <div className="bg-white mx-auto shadow-lg print:shadow-none" style={{ width: "720px", fontFamily: "Arial, sans-serif" }}>
-
-        {/* ── HEADER ── */}
-        <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-black">
-          <div className="w-16 h-16 flex-shrink-0">
-            <div className="w-16 h-16 rounded-full border-2 border-pink-400 flex items-center justify-center bg-pink-50 overflow-hidden">
-              <img src={logo} alt="school logo" className="w-full h-full object-cover" />
-            </div>
+      <div
+        className="report-card mx-auto border border-black bg-white shadow-lg print:shadow-none"
+        style={{ width: "760px", fontFamily: "Arial, sans-serif", color: "#111" }}
+      >
+        <header className="grid grid-cols-[17%_1fr_13%] border-b border-black">
+          <div className="flex items-center justify-center border-r border-black p-1">
+            <img src={logo} alt="Royal Gem Mathematical School logo" className="h-[78px] w-full object-contain" />
           </div>
-          <div className="flex-1 text-center px-2">
-            <h1 className="text-xl font-black tracking-wide text-black uppercase">
+          <div className="text-center">
+            <h1 className="bg-[#10477f] px-1 py-1 text-[20px] font-black leading-tight text-white">
               ROYAL GEM MATHEMATICAL SCHOOL
             </h1>
-            <p className="text-[10px] text-black mt-0.5">
-              Main address: 15, Royal Gem Avenue, Ayonnusi Estate, off Sagamu Road, Ikorudu, Lagos State
-            </p>
-            <p className="text-[10px] text-black mt-0.5">
-              Annex: 6, Main Street, Suncity Estate, Galadimawa District, Abuja, 15, Royal Gem Avenue, Ayok
-            </p>
-            <p className="text-[10px] text-black">
-              Http/:royalgemmathsschool.org. Tel No: 07037199498, 08034091055
-            </p>
-            <p className="text-[11px] font-bold text-black mt-1 uppercase">
-              REPORT SHEET FOR {result.term?.toUpperCase() ?? ""}, {result.session ?? ""} ACADEMIC SESSION.
+            <div className="py-1 text-[12px] font-bold leading-tight">
+              <p>No. 6, Main Street, Suncity Estate, Galadimawa District, FCT Abuja.</p>
+              <p>E-mail: school.royalgem@gmail.com. Tel No: 07037199498, 08034091055</p>
+            </div>
+            <p className="bg-[#10477f] px-1 py-1 text-[14px] font-bold text-white">
+              REPORT SHEET FOR {termName}, {result.session ?? ""} ACADEMIC SESSION.
             </p>
           </div>
-          <div className="w-16 h-20 border-2 border-gray-400 flex-shrink-0 overflow-hidden bg-gray-100">
+          <div className="flex min-h-[104px] items-center justify-center border-l border-black bg-gray-100">
             {student.profilePhoto ? (
-              <img src={student.profilePhoto} alt="student" className="w-full h-full object-cover" />
+              <img src={student.profilePhoto} alt="Student" className="h-full w-full object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <span className="text-[8px] text-gray-400 text-center">PHOTO</span>
-              </div>
+              <span className="text-[10px] text-gray-500">PHOTO</span>
             )}
           </div>
-        </div>
+        </header>
 
-        {/* ── STUDENT INFO ── */}
-        <div className="grid grid-cols-3 border-b border-black text-[11px]">
-          <div className="border-r border-black px-2 py-1 space-y-0.5">
-            <p><span className="font-bold">Name: </span>{studentName}</p>
-            <p><span className="font-bold">Admission No: </span>{student.regNumber ?? student.admissionNo ?? ""}</p>
-            <p><span className="font-bold">Class: </span>{student.classLevel ?? ""}</p>
-            <p><span className="font-bold">No. in Class: </span>{result.numberOfStudentsInClass ?? ""}</p>
+        <section className="grid grid-cols-3 border-b border-black text-[12px] font-semibold leading-[1.55]">
+          <div className="border-r border-black px-2 py-1">
+            <p>NAME: {studentName}</p>
+            <p>ADMISSION NO: {student.regNumber ?? student.admissionNo ?? ""}</p>
+            <p>CLASS: {student.classLevel ?? ""}</p>
+            <p>NO. IN CLASS: {result.numberOfStudentsInClass ?? ""}</p>
           </div>
-          <div className="border-r border-black px-2 py-1 space-y-0.5">
-            <p><span className="font-bold">Total Score: </span>{result.totalScore}</p>
-            <p><span className="font-bold">Final Average: </span>{result.average}</p>
-            <p><span className="font-bold">Class Average: </span>{result.classAverage ?? ""}</p>
-            <p><span className="font-bold">Final Grade: </span>{finalGrade}</p>
+          <div className="border-r border-black px-2 py-1">
+            <p>TOTAL SCORE: {result.totalScore ?? ""}</p>
+            <p>FINAL AVERAGE: {result.average ?? ""}</p>
+            <p>CLASS AVERAGE: {result.classAverage ?? ""}</p>
+            <p>GRADE: {finalGrade}</p>
           </div>
-          <div className="px-2 py-1 space-y-0.5">
-            <p><span className="font-bold">Age: </span>{getAge(student.dateOfBirth)}</p>
-            <p><span className="font-bold">Sex: </span>{student.gender ?? ""}</p>
-            <p><span className="font-bold">Times School Opened: </span>{result.timesSchoolOpened ?? ""}</p>
-            <p><span className="font-bold">No of Time(s) Present: </span>{result.timesPresent ?? ""}</p>
+          <div className="px-2 py-1">
+            <p>AGE: {getAge(student.dateOfBirth)}</p>
+            <p>SEX: {student.gender ?? ""}</p>
+            <p>TIMES SCHOOL OPENED: {result.timesSchoolOpened ?? ""} TIME(S)</p>
+            <p>PRESENT: {result.timesPresent ?? ""}</p>
           </div>
-        </div>
+        </section>
 
-        {/* ── SUBJECTS TABLE ── */}
-        <div className="px-2 pt-2">
-          <table className="w-full border-collapse border border-black">
-            <thead>
-              <tr>
-                <Th rowSpan={2} className="text-left px-2 w-40">SUBJECT</Th>
-                <Th rowSpan={2}>CF<br />10%</Th>
-                <Th rowSpan={2}>HWK<br />10%</Th>
-                <Th rowSpan={2}>CA1<br />10%</Th>
-                <Th rowSpan={2}>CA 2<br />10%</Th>
-                <Th rowSpan={2}>EXAM<br />60%</Th>
-                <Th rowSpan={2}>TOTAL<br />SCORE<br />(OVER<br />100)</Th>
-                <Th rowSpan={2}>REMARKS</Th>
-              </tr>
-              <tr />
-            </thead>
-            <tbody>
-              {subjects.map((sub, i) =>
-                sub.isHeader ? (
-                  <tr key={i}>
-                    <td colSpan={8} className="border border-black px-2 py-0.5 text-[11px] font-bold">
-                      {sub.name}
-                    </td>
-                  </tr>
-                ) : (
-                  <tr key={i}>
-                    <Cell bold>{sub.name}</Cell>
-                    <Cell center>{sub.cf}</Cell>
-                    <Cell center>{sub.hwk}</Cell>
-                    <Cell center>{sub.ca1}</Cell>
-                    <Cell center>{sub.ca2}</Cell>
-                    <Cell center>{sub.exam}</Cell>
-                    <Cell center bold>{sub.total}</Cell>
-                    <Cell bold>{sub.remark}</Cell>
-                  </tr>
-                )
-              )}
-            </tbody>
-          </table>
-        </div>
+        <table className="w-full table-fixed border-collapse border-b border-black text-[11px] leading-tight">
+          <colgroup>
+            <col style={{ width: "32%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "14%" }} />
+            <col style={{ width: "14%" }} />
+          </colgroup>
+          <thead>
+            <tr className="bg-[#10477f] text-white">
+              <Th left className="border-white">SUBJECT</Th>
+              <Th className="border-white bg-[#10477f] text-white">CWK<br />10%</Th>
+              <Th className="border-white bg-[#10477f] text-white">HWK<br />10%</Th>
+              <Th className="border-white bg-[#10477f] text-white">CA1 10%</Th>
+              <Th className="border-white bg-[#10477f] text-white">CA 2<br />10%</Th>
+              <Th className="border-white bg-[#10477f] text-white">EXAM<br />60%</Th>
+              <Th className="border-white bg-[#10477f] text-white">TOTAL SCORE<br />(100)</Th>
+              <Th className="border-white bg-[#10477f] text-white">REMARKS</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {subjects.map((sub, i) =>
+              sub.isHeader ? (
+                <tr key={i}>
+                  <td colSpan={8} className="border border-black px-2 py-0.5 text-[11px] font-bold">
+                    {sub.name}
+                  </td>
+                </tr>
+              ) : (
+                <tr key={i}>
+                  <Cell bold>{sub.name}</Cell>
+                  <Cell center>{sub.cf}</Cell>
+                  <Cell center>{sub.hwk}</Cell>
+                  <Cell center>{sub.ca1}</Cell>
+                  <Cell center>{sub.ca2}</Cell>
+                  <Cell center>{sub.exam}</Cell>
+                  <Cell center bold>{sub.total}</Cell>
+                  <Cell center bold className="uppercase">{sub.remark}</Cell>
+                </tr>
+              )
+            )}
+          </tbody>
+        </table>
 
-        {/* ── GRADING KEY ── */}
-        <div className="px-2 pt-2">
-          <div className="border border-black p-2 w-full">
-            <p className="text-[11px] font-bold underline mb-0.5">NO. OF SUBJECTS: {noOfSubjects}</p>
-            <p className="text-[11px] font-bold italic underline mb-0.5">GRADING:</p>
-            <p className="text-[11px] italic"><span className="font-bold">A</span> 85 – 100 = Excellent;</p>
-            <p className="text-[11px] italic"><span className="font-bold">B</span> 70 – 84 = V.Good;</p>
-            <p className="text-[11px] italic"><span className="font-bold">B</span> 60 – 69 = Good;</p>
-            <p className="text-[11px] italic"><span className="font-bold">C</span> 50 – 59 = Fair;</p>
-            <p className="text-[11px] italic"><span className="font-bold">D</span> 50 – 59 = Fair;</p>
-            <p className="text-[11px] italic"><span className="font-bold">E</span> 40 – 49 = Poor</p>
-            <p className="text-[11px] italic"><span className="font-bold">F</span> 0 – 39 = Fail</p>
+        <div className="grid grid-cols-[30%_1fr] border-b border-black text-[10px] font-bold leading-tight">
+          <div className="border-r border-black px-2 py-1">No. Of Subjects: {noOfSubjects}</div>
+          <div className="px-2 py-1">
+            Grading: 85 - 100 = Excellent; 70 - 84 = Good; 60 - 69 = Good; 50 - 59 = Average; 40 - 49 = Fair; 0 - 39 = Below = Poor
           </div>
         </div>
 
-        {/* ── DISPOSITIONS ── */}
-        <div className="px-2 pt-2">
-          <table className="w-full border-collapse border border-black text-[10px]">
-            <thead>
-              <tr>
-                <Th className="w-[24%]">AFFECTIVE DISPOSITIONS</Th>
-                <Th className="w-[9%]">RATING</Th>
-                <Th className="w-[24%]">PSYCHOMOTOR<br />DISPOSITIONS</Th>
-                <Th className="w-[9%]">RATING</Th>
-                <Th className="w-[24%]">INCLUSIVE LEARNING<br />ACTIVITIES</Th>
-                <Th className="w-[9%]">RATING</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {Array.from({
-                length: Math.max(affective.length, psychomotor.length, inclusive.length),
-              }).map((_, i) => {
-                const a   = affective[i];
-                const p   = psychomotor[i];
-                const inc = inclusive[i];
-                return (
-                  <tr key={i}>
-                    {/* Backend shape: { label, rating } */}
-                    <Cell bold={!!a}>{a?.label ?? ""}</Cell>
-                    <Cell center bold={!!a} className="text-[8px]">{a?.rating ? `${getDispositionRatingLabel(a.rating)} ${a.rating}` : ""}</Cell>
-                    <Cell bold={!!p}>{p?.label ?? ""}</Cell>
-                    <Cell center bold={!!p} className="text-[8px]">{p?.rating ? `${getDispositionRatingLabel(p.rating)} ${p.rating}` : ""}</Cell>
-                    <Cell bold={!!inc}>{inc?.label ?? ""}</Cell>
-                    <Cell center bold={!!inc} className="text-[8px]">{inc?.rating ? `${getDispositionRatingLabel(inc.rating)} ${inc.rating}` : ""}</Cell>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <table className="w-full table-fixed border-collapse text-[10px] leading-tight">
+          <colgroup>
+            <col style={{ width: "31%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "25%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "21%" }} />
+            <col style={{ width: "7%" }} />
+          </colgroup>
+          <thead>
+            <tr className="bg-[#10477f] text-white">
+              <Th className="border-white bg-[#10477f] text-white">AFFECTIVE PSYCHOMOTOR DISPOSITIONS</Th>
+              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
+              <Th className="border-white bg-[#10477f] text-white">PSYCHOMOTOR DISPOSITIONS</Th>
+              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
+              <Th className="border-white bg-[#10477f] text-white">RATING KEYS FOR OBSERVED TRAITS</Th>
+              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: Math.max(affective.length, psychomotor.length, ratingKeys.length) }).map((_, i) => {
+              const a = affective[i];
+              const p = psychomotor[i];
+              const key = ratingKeys[i];
+              return (
+                <tr key={i}>
+                  <Cell bold={!!a}>{a?.label ?? ""}</Cell>
+                  <Cell center>{a?.rating ?? ""}</Cell>
+                  <Cell bold={!!p}>{p?.label ?? ""}</Cell>
+                  <Cell center>{p?.rating ?? ""}</Cell>
+                  <Cell bold={!!key}>{key?.label ?? ""}</Cell>
+                  <Cell center>{key?.rating ?? ""}</Cell>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
 
-        {/* ── REMARKS, NEXT TERM, STAMP ── */}
-        <div className="px-2 pt-2 pb-4">
-          <table className="w-full border-collapse border border-black text-[11px]">
-            <tbody>
-              <tr>
-                {/* Remarks rows span left 2/3; signature spans full height on right */}
-                <td className="border border-black px-2 py-1 w-3/4">
-                  <span className="font-bold">CLASS TEACHER'S REMARK: </span>
-                  {result.teacherRemark ?? ""}
-                </td>
-                <td className="border border-black text-center align-middle" rowSpan={4} style={{ width: "9rem" }}>
-                  <img src={stampSignature || signature} alt="stamp and signature" className="w-full h-full object-contain" />
-                </td>
-              </tr>
-              <tr>
-                <td className="border border-black px-2 py-1">
-                  <span className="font-bold">HEAD TEACHER'S REMARK: </span>
-                  {result.headRemark ?? ""}
-                </td>
-              </tr>
-              <tr>
-                <td className="border border-black px-2 py-1">
-                  <span className="font-bold">Next Term Begins: </span>
-                  <span className="italic font-bold">{result.nextTermBegins ?? ""}</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="border border-black px-2 py-2">
-                  <span className="font-bold">STAMP &amp; SIGNATURE: </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
+        <table className="w-full table-fixed border-collapse border-t border-black text-[11px] leading-tight">
+          <colgroup>
+            <col style={{ width: "76%" }} />
+            <col style={{ width: "24%" }} />
+          </colgroup>
+          <tbody>
+            <tr>
+              <td colSpan={2} className="border border-black px-2 py-1 italic">
+                <span className="font-bold not-italic">CLASS TEACHER&apos;S COMMENT: </span>
+                {result.teacherRemark ?? ""}
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-black px-2 py-1">
+                <span className="font-bold">HEAD TEACHER&apos;S REMARK: </span>
+                {result.headRemark ?? ""}
+              </td>
+              <td rowSpan={3} className="border border-black p-1 text-center align-middle">
+                <div className="border-2 border-[#10477f] p-1 text-[#10477f]">
+                  <img src={stampSignature || signature} alt="Principal stamp and signature" className="mx-auto h-[74px] w-full object-contain" />
+                  <p className="border-t border-[#10477f] pt-1 text-[9px] font-bold">PRINCIPAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-black px-2 py-1">
+                <span className="font-bold">NEXT TERM BEGINS: </span>
+                {result.nextTermBegins ?? ""}
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-black px-2 py-2 font-bold">STAMP &amp; SIGNATURE:</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       {student?._id && <CumulativeAnalysis studentId={student._id} />}
