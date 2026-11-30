@@ -24,7 +24,7 @@ const Th = ({ children, rowSpan, colSpan, className = "", left = false }) => (
     rowSpan={rowSpan}
     colSpan={colSpan}
     className={[
-      "border border-black px-1 py-1 text-[11px] font-bold leading-tight bg-[#10477f] text-white",
+      "border border-black px-1 py-1 text-[11px] font-bold leading-tight bg-[#b00080] text-white",
       left ? "text-left" : "text-center",
       className,
     ].join(" ")}
@@ -169,8 +169,8 @@ export default function BellaReportCard() {
     { label: "EXCELLENT", rating: 5 },
     { label: "HIGH LEVEL", rating: 4 },
     { label: "ACCEPTABLE", rating: 3 },
-    { label: "MINIMAL REGARD", rating: 2 },
-    { label: "NO REGARD", rating: 1 },
+    { label: "APPROACHING", rating: 2 },
+    { label: "NOT ACCEPTABLE", rating: 1 },
   ];
 
   // Student name — backend populates either `name` (single field) or firstName/lastName
@@ -192,7 +192,7 @@ export default function BellaReportCard() {
         <button onClick={() => navigate(-1)} className="text-sm text-gray-500 hover:text-gray-800">
           ← Back to Results
         </button>
-        <button onClick={() => window.print()} className="rounded bg-[#10477f] px-4 py-2 text-sm text-white hover:bg-[#0b3763]">
+        <button onClick={() => window.print()} className="rounded bg-[#b00080] px-4 py-2 text-sm text-white hover:bg-[#890063]">
           Print / Save PDF
         </button>
       </div>
@@ -203,22 +203,27 @@ export default function BellaReportCard() {
       )}
 
       <div
-        className="report-card mx-auto border border-black bg-white shadow-lg print:shadow-none"
+        className="report-card relative mx-auto overflow-hidden border-2 border-[#b00080] bg-white shadow-lg print:shadow-none"
         style={{ width: "760px", fontFamily: "Arial, sans-serif", color: "#111" }}
       >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[150px] z-0 flex items-center justify-center overflow-hidden">
+          <img src={logo} alt="" className="w-[88%] rotate-[-18deg] opacity-[0.12]" />
+        </div>
+        <div className="relative z-10">
         <header className="grid grid-cols-[17%_1fr_13%] border-b border-black">
           <div className="flex items-center justify-center border-r border-black p-1">
-            <img src={logo} alt="Royal Gem Mathematical School logo" className="h-[78px] w-full object-contain" />
+            <img src={logo} alt="Royal Gem Mathematical Schools logo" className="h-[78px] w-full object-contain" />
           </div>
           <div className="text-center">
-            <h1 className="bg-[#10477f] px-1 py-1 text-[20px] font-black leading-tight text-white">
-              ROYAL GEM MATHEMATICAL SCHOOL
+            <h1 className="bg-[#b00080] px-1 py-1 text-[20px] font-black leading-tight text-white">
+              ROYAL GEM MATHEMATICAL SCHOOLS
             </h1>
             <div className="py-1 text-[12px] font-bold leading-tight">
-              <p>No. 6, Main Street, Suncity Estate, Galadimawa District, FCT Abuja.</p>
+              <p>Main address: 15, Royal Gem Avenue, Ayonnusi Estate, off Sagamu Road, Ikorudu, Lagos State</p>
+              <p>Annex: 6, Main Street, Suncity Estate, Galadimawa District, Abuja</p>
               <p>E-mail: school.royalgem@gmail.com. Tel No: 07037199498, 08034091055</p>
             </div>
-            <p className="bg-[#10477f] px-1 py-1 text-[14px] font-bold text-white">
+            <p className="bg-[#b00080] px-1 py-1 text-[14px] font-bold text-white">
               REPORT SHEET FOR {termName}, {result.session ?? ""} ACADEMIC SESSION.
             </p>
           </div>
@@ -264,15 +269,15 @@ export default function BellaReportCard() {
             <col style={{ width: "14%" }} />
           </colgroup>
           <thead>
-            <tr className="bg-[#10477f] text-white">
+            <tr className="bg-[#b00080] text-white">
               <Th left className="border-white">SUBJECT</Th>
-              <Th className="border-white bg-[#10477f] text-white">CWK<br />10%</Th>
-              <Th className="border-white bg-[#10477f] text-white">HWK<br />10%</Th>
-              <Th className="border-white bg-[#10477f] text-white">CA1 10%</Th>
-              <Th className="border-white bg-[#10477f] text-white">CA 2<br />10%</Th>
-              <Th className="border-white bg-[#10477f] text-white">EXAM<br />60%</Th>
-              <Th className="border-white bg-[#10477f] text-white">TOTAL SCORE<br />(100)</Th>
-              <Th className="border-white bg-[#10477f] text-white">REMARKS</Th>
+              <Th className="border-white">CWK<br />10%</Th>
+              <Th className="border-white">HWK<br />10%</Th>
+              <Th className="border-white">CA1 10%</Th>
+              <Th className="border-white">CA 2<br />10%</Th>
+              <Th className="border-white">EXAM<br />60%</Th>
+              <Th className="border-white">TOTAL SCORE<br />(100)</Th>
+              <Th className="border-white">REMARKS</Th>
             </tr>
           </thead>
           <tbody>
@@ -316,13 +321,13 @@ export default function BellaReportCard() {
             <col style={{ width: "7%" }} />
           </colgroup>
           <thead>
-            <tr className="bg-[#10477f] text-white">
-              <Th className="border-white bg-[#10477f] text-white">AFFECTIVE PSYCHOMOTOR DISPOSITIONS</Th>
-              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
-              <Th className="border-white bg-[#10477f] text-white">PSYCHOMOTOR DISPOSITIONS</Th>
-              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
-              <Th className="border-white bg-[#10477f] text-white">RATING KEYS FOR OBSERVED TRAITS</Th>
-              <Th className="border-white bg-[#10477f] text-white">RATING</Th>
+            <tr className="bg-[#b00080] text-white">
+              <Th className="border-white">AFFECTIVE PSYCHOMOTOR DISPOSITIONS</Th>
+              <Th className="border-white">RATING</Th>
+              <Th className="border-white">PSYCHOMOTOR DISPOSITIONS</Th>
+              <Th className="border-white">RATING</Th>
+              <Th className="border-white">RATING KEYS FOR OBSERVED TRAITS</Th>
+              <Th className="border-white">RATING</Th>
             </tr>
           </thead>
           <tbody>
@@ -362,9 +367,9 @@ export default function BellaReportCard() {
                 {result.headRemark ?? ""}
               </td>
               <td rowSpan={3} className="border border-black p-1 text-center align-middle">
-                <div className="border-2 border-[#10477f] p-1 text-[#10477f]">
+                <div className="border-2 border-[#b00080] p-1 text-[#b00080]">
                   <img src={stampSignature || signature} alt="Principal stamp and signature" className="mx-auto h-[74px] w-full object-contain" />
-                  <p className="border-t border-[#10477f] pt-1 text-[9px] font-bold">PRINCIPAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE</p>
+                  <p className="border-t border-[#b00080] pt-1 text-[9px] font-bold">PRINCIPAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE</p>
                 </div>
               </td>
             </tr>
@@ -379,6 +384,7 @@ export default function BellaReportCard() {
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
       {student?._id && <CumulativeAnalysis studentId={student._id} />}

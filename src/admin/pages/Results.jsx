@@ -8,6 +8,7 @@ import useRole from "../hooks/useRole"
 const Results = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const role = useRole();
+  const isAdmin = role === "admin";
 
   return (
     <div className="flex flex-col h-[100dvh] bg-[#E6EBEE] overflow-x-hidden">
@@ -24,7 +25,7 @@ const Results = () => {
         <main className="w-full overflow-y-auto">
           <div className="flex flex-col gap-6 p-6 max-w-6xl mx-auto">
 
-            {role === "admin" ? (
+            {isAdmin ? (
               <SearchHeader buttonText="+ Upload Result" href="/admin/upload" />
             ) : (
               <div className="bg-white p-4 rounded-xl shadow-sm flex items-center justify-between">
@@ -37,7 +38,10 @@ const Results = () => {
 
             <div className="mt-5">
               {/* Pass isReadOnly so ResultTable hides delete for teachers */}
-              <ResultTable isReadOnly={role === "teacher"} />
+              <ResultTable
+                isReadOnly={!isAdmin}
+                resultViewBasePath={isAdmin ? "/admin/results/view" : "/teacher/results/view"}
+              />
             </div>
 
           </div>

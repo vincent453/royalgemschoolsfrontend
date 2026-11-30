@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-const ResultTable = ({ isReadOnly = false }) => {
+const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/view" }) => {
   const [results,     setResults]     = useState([]);
   const [loading,     setLoading]     = useState(false);
   const [error,       setError]       = useState("");
@@ -157,14 +157,14 @@ const ResultTable = ({ isReadOnly = false }) => {
                         <div className="absolute right-0 mt-2 w-32 bg-white border rounded-lg shadow-lg z-50">
                           {/* View — both admin and teacher can do this */}
                           <button
-                            onClick={() => navigate(`/admin/results/view/${item.student?._id}`)}
+                            onClick={() => navigate(`${resultViewBasePath}/${item.student?._id}`)}
                             className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
                             View
                           </button>
 
                           {/* Print — both can print */}
                           <button
-                            onClick={() => navigate(`/admin/results/view/${item.student?._id}`)}
+                            onClick={() => navigate(`${resultViewBasePath}/${item.student?._id}`)}
                             className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
                             Print
                           </button>
