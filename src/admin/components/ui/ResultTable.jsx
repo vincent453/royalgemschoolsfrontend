@@ -4,32 +4,29 @@ import { useNavigate } from "react-router-dom";
 
 const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/view" }) => {
   const [results,     setResults]     = useState([]);
-  const [loading,     setLoading]     = useState(false);
+  const [loading,     setLoading]     = useState(true);
   const [error,       setError]       = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [openMenuId,  setOpenMenuId]  = useState(null);
   const itemsPerPage = 8;
   const navigate = useNavigate();
 
-  const fetchResults = async () => {
-    try {
-      setLoading(true);
-      setError("");
-      const token = localStorage.getItem("token");
-      const res   = await fetch("https://royalgemschoolsbackend.vercel.app/api/results", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message);
-      setResults(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { fetchResults(); }, []);
+  useEffect(() => {
+    let active = true;
+    const token = localStorage.getItem("token");
+    fetch("https://royalgemschoolsbackend.vercel.app/api/results", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message ?? "Failed to load results");
+        return data;
+      })
+      .then((data) => { if (active) setResults(data); })
+      .catch((fetchError) => { if (active) setError(fetchError.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this result?")) return;
@@ -149,7 +146,12 @@ const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/
                     </td>
 
                     <td className="relative">
-                      <button onClick={() => toggleMenu(item._id)}>
+                      <button
+                        type="button"
+                        aria-label={`Actions for ${item.student?.firstName ?? "student"} ${item.student?.lastName ?? ""}`}
+                        aria-expanded={openMenuId === item._id}
+                        onClick={() => toggleMenu(item._id)}
+                      >
                         <MoreHorizontal className="text-gray-400 cursor-pointer hover:text-[#f056f0]" />
                       </button>
 
@@ -168,6 +170,14 @@ const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/
                             className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
                             Print
                           </button>
+
+                          {!isReadOnly && (
+                            <button
+                              onClick={() => navigate(`/admin/results/edit/${item._id}`)}
+                              className="w-full text-left px-4 py-2 text-sm text-[#702b70] hover:bg-gray-100">
+                              Edit
+                            </button>
+                          )}
 
                           {/* Delete — admin only */}
                           {!isReadOnly && (

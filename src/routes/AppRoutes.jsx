@@ -22,6 +22,7 @@ import Student             from "../admin/pages/Student";
 import AddStudent          from "../admin/pages/AddStudent";
 import AddTeachers         from "../admin/pages/AddTeachers";
 import UploadResult        from "../admin/pages/UploadResult";
+import EditResult          from "../admin/pages/EditResult";
 import Teacher             from "../admin/pages/Teacher";
 import Result              from "../admin/pages/Results";
 import EditStudent         from "../admin/pages/EditStudent";
@@ -204,6 +205,8 @@ export default function AppRoutes() {
       {/* Results */}
       <Route path="/admin/results"
         element={<AdminRoute><Result /></AdminRoute>} />
+      <Route path="/admin/results/edit/:id"
+        element={<AdminRoute><EditResult /></AdminRoute>} />
       <Route path="/admin/results/view/:id"
         element={<AdminRoute><ResultCard /></AdminRoute>} />
       <Route path="/admin/upload"

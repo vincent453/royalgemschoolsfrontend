@@ -50,11 +50,16 @@ function getAge(dob) {
 function getFinalRemark(avg) {
   const n = Number(avg);
   if (n >= 85) return "EXCELLENT";
-  if (n >= 70) return "V. GOOD";
+  if (n >= 70) return "VERY GOOD";
   if (n >= 60) return "GOOD";
   if (n >= 50) return "AVERAGE";
   if (n >= 40) return "FAIR";
   return "POOR";
+}
+
+function formatSubjectRemark(remark) {
+  const value = String(remark ?? "").trim();
+  return /^v\.?\s*good$/i.test(value) ? "VERY GOOD" : value.toUpperCase();
 }
 
 export default function BellaReportCard() {
@@ -310,7 +315,7 @@ export default function BellaReportCard() {
                   <Cell center>{sub.ca2}</Cell>
                   <Cell center>{sub.exam}</Cell>
                   <Cell center bold>{sub.total}</Cell>
-                  <Cell center bold className="uppercase">{sub.remark}</Cell>
+                  <Cell center bold>{formatSubjectRemark(sub.remark)}</Cell>
                 </tr>
               )
             )}
@@ -320,7 +325,7 @@ export default function BellaReportCard() {
         <div className="grid grid-cols-[30%_1fr] border-b border-black text-[10px] font-bold leading-tight">
           <div className="border-r border-black px-2 py-1">NO. OF SUBJECTS: {noOfSubjects}</div>
           <div className="px-2 py-1">
-            GRADING: 85 - 100 = EXCELLENT; 70 - 84 = GOOD; 60 - 69 = GOOD; 50 - 59 = AVERAGE; 40 - 49 = FAIR; 0 - 39 = BELOW = POOR
+            GRADING: 85 - 100 = EXCELLENT; 70 - 84 = VERY GOOD; 60 - 69 = GOOD; 50 - 59 = AVERAGE; 40 - 49 = FAIR; 0 - 39 = BELOW = POOR
           </div>
         </div>
 
