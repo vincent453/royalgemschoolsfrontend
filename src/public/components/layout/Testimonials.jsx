@@ -1,5 +1,3 @@
-import { FaUser } from 'react-icons/fa'
-import reviewImage1   from '../../../assets/img/review.png'
 import teacher1       from '../../../assets/img/teacher1.jpeg'
 import testimonial1   from '../../../assets/img/testimonial1.jpeg'
 import testimonial2   from '../../../assets/img/testimonial2.jpeg'

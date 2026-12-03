@@ -7,6 +7,7 @@ export default {
     extend: {
        fontFamily: {
         jost: ['"Jost"', 'sans-serif'],
+        "dm-sans": ['"DM Sans"', 'sans-serif'],
         dmsan: ['"DM Sans"', 'sans-serif'],
       },
       keyframes: {

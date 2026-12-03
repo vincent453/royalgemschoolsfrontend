@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { FaSearch, FaTimes, FaStar, FaQuoteLeft, FaGraduationCap, FaTrophy } from "react-icons/fa";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Foooter";
+import SEO from "../components/layout/SEO";
 
 const CLASSES  = ['All', 'Reception 1', 'Reception 2', 'Pre-k', 'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6', 'JSS 1', 'JSS 2', 'JSS 3', 'SSS 1', 'SSS 2', 'SSS 3']
 
@@ -23,12 +24,9 @@ const fetchYearbook = async (session) => {
 const Avatar = ({ name }) => {
   const initials = name.split(" ").map((w) => w[0]?.toUpperCase() ?? "").slice(0, 2).join("");
   const palettes = [
-    ["#f056f0", "#6d1b6d"],
+    ["#702b70", "#24152d"],
     ["#525fe1", "#3340c4"],
-    ["#0e9f6e", "#057a55"],
-    ["#e3a008", "#c27803"],
-    ["#e02424", "#9b1c1c"],
-    ["#1a56db", "#1e429f"],
+    ["#f056f0", "#702b70"],
   ];
   const [from, to] = palettes[name.charCodeAt(0) % palettes.length];
   return (
@@ -44,37 +42,37 @@ const Avatar = ({ name }) => {
 // ── Featured card ─────────────────────────────────────────────────
 const FeaturedCard = ({ entry }) => (
   
-  <div className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row">
+  <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#ebe6ef] bg-white shadow-sm transition-all duration-300 hover:shadow-[0_18px_42px_rgba(47,25,61,0.12)] sm:flex-row">
     {/* Photo */}
-    <div className="relative w-full sm:w-52 h-56 sm:h-auto flex-shrink-0 overflow-hidden bg-purple-50">
+    <div className="relative h-56 w-full shrink-0 overflow-hidden bg-[#f7eef8] sm:h-auto sm:w-56">
       {entry.photo
         ? <img src={entry.photo} alt={entry.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         : <Avatar name={entry.name} />
       }
-      <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-amber-400 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md">
-        <FaStar className="text-[8px]" /> Featured
+      <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[#702b70] px-3 py-1.5 text-[10px] font-bold text-white">
+        <FaStar className="text-[8px] text-[#f7a5f2]" /> Featured
       </div>
     </div>
 
     {/* Info */}
-    <div className="flex-1 p-6 flex flex-col gap-3">
+    <div className="flex flex-1 flex-col gap-3 p-5 sm:p-7">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <h3 className="font-bold text-gray-900 text-xl leading-tight">{entry.name}</h3>
+          <h3 className="font-jost text-xl font-bold leading-tight text-[#24152d]">{entry.name}</h3>
           {entry.nickname && (
-            <p className="text-sm text-[#f056f0] font-semibold mt-0.5">"{entry.nickname}"</p>
+            <p className="mt-0.5 text-sm font-semibold text-[#702b70]">"{entry.nickname}"</p>
           )}
           <p className="text-xs text-gray-400 mt-1">{entry.regNumber}</p>
         </div>
-        <span className="text-xs font-semibold bg-purple-50 text-[#f056f0] border border-purple-100 px-3 py-1.5 rounded-full whitespace-nowrap">
+        <span className="whitespace-nowrap rounded-full border border-[#ebe6ef] bg-[#f7eef8] px-3 py-1.5 text-xs font-semibold text-[#702b70]">
           {entry.classArm}
         </span>
       </div>
 
       {entry.quote && (
-        <div className="flex gap-3 bg-purple-50 rounded-2xl px-4 py-3">
-          <FaQuoteLeft className="text-purple-200 text-base flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-gray-600 italic leading-relaxed">{entry.quote}</p>
+        <div className="flex gap-3 rounded-xl bg-[#f8f6fa] px-4 py-3">
+          <FaQuoteLeft className="mt-0.5 flex-shrink-0 text-base text-[#cbb5d3]" />
+          <p className="text-sm italic leading-relaxed text-slate-600">{entry.quote}</p>
         </div>
       )}
 
@@ -87,8 +85,8 @@ const FeaturedCard = ({ entry }) => (
       {entry.awards?.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-auto pt-1">
           {entry.awards.map((a, i) => (
-            <span key={i} className="flex items-center gap-1.5 text-xs bg-amber-50 text-amber-700 border border-amber-100 px-3 py-1 rounded-full font-semibold">
-              <FaTrophy className="text-[9px] text-amber-400" /> {a}
+            <span key={i} className="flex items-center gap-1.5 rounded-full border border-[#ebe6ef] bg-[#f7eef8] px-3 py-1 text-xs font-semibold text-[#702b70]">
+              <FaTrophy className="text-[9px] text-[#f056f0]" /> {a}
             </span>
           ))}
         </div>
@@ -99,9 +97,9 @@ const FeaturedCard = ({ entry }) => (
 
 // ── Student card ──────────────────────────────────────────────────
 const StudentCard = ({ entry }) => (
-  <div className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+  <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#ebe6ef] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(47,25,61,0.12)]">
     {/* Photo */}
-    <div className="relative h-48 flex-shrink-0 overflow-hidden bg-purple-50">
+    <div className="relative h-48 shrink-0 overflow-hidden bg-[#f7eef8]">
       {entry.photo
         ? <img src={entry.photo} alt={entry.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         : <Avatar name={entry.name} />
@@ -109,9 +107,9 @@ const StudentCard = ({ entry }) => (
     </div>
 
     {/* Info */}
-    <div className="p-4 flex flex-col gap-2 flex-1">
+    <div className="flex flex-1 flex-col gap-2 p-4">
       <div>
-        <h3 className="font-bold text-gray-900 text-sm leading-tight">{entry.name}</h3>
+        <h3 className="font-jost text-sm font-bold leading-tight text-[#24152d]">{entry.name}</h3>
         {entry.nickname && (
           <p className="text-[11px] text-[#f056f0] font-semibold mt-0.5">"{entry.nickname}"</p>
         )}
@@ -119,13 +117,13 @@ const StudentCard = ({ entry }) => (
 
       <div className="flex items-center justify-between gap-1">
         <span className="text-[10px] text-gray-400">{entry.regNumber}</span>
-        <span className="text-[10px] font-semibold bg-purple-50 text-[#f056f0] px-2 py-0.5 rounded-full border border-purple-100">
+        <span className="rounded-full border border-[#ebe6ef] bg-[#f7eef8] px-2 py-0.5 text-[10px] font-semibold text-[#702b70]">
           {entry.classArm}
         </span>
       </div>
 
       {entry.quote && (
-        <p className="text-[11px] text-gray-500 italic line-clamp-2 leading-relaxed pl-2 border-l-2 border-purple-100">
+        <p className="line-clamp-2 border-l-2 border-[#d9c6e0] pl-2 text-[11px] italic leading-relaxed text-slate-600">
           {entry.quote}
         </p>
       )}
@@ -139,7 +137,7 @@ const StudentCard = ({ entry }) => (
       {entry.awards?.length > 0 && (
         <div className="flex flex-wrap gap-1 pt-2 border-t border-gray-50 mt-auto">
           {entry.awards.slice(0, 2).map((a, i) => (
-            <span key={i} className="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-medium">
+            <span key={i} className="rounded-full bg-[#f7eef8] px-2 py-0.5 text-[10px] font-medium text-[#702b70]">
               {a}
             </span>
           ))}
@@ -154,7 +152,7 @@ const StudentCard = ({ entry }) => (
 
 // ── Skeleton ──────────────────────────────────────────────────────
 const Skeleton = () => (
-  <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 animate-pulse">
+  <div className="animate-pulse overflow-hidden rounded-2xl border border-[#ebe6ef] bg-white">
     <div className="h-48 bg-gray-100" />
     <div className="p-4 flex flex-col gap-2.5">
       <div className="h-3 bg-gray-100 rounded-full w-3/4" />
@@ -182,7 +180,14 @@ export default function Yearbook() {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => { load(filterSession); }, [filterSession]);
+  useEffect(() => {
+    let active = true;
+    fetchYearbook(filterSession)
+      .then((data) => { if (active) setEntries(data); })
+      .catch((e) => { if (active) setError(e.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [filterSession]);
 
   // ── Filter + group ──
   const filtered = entries.filter((e) => {
@@ -202,57 +207,55 @@ export default function Yearbook() {
     return acc;
   }, {});
 
-  const classOrder    = ["Kindergarten", "Nursery 1", "Nursery 2", "JSS 1", "JSS 2", "JSS 3", "SSS 1", "SSS 2", "SSS 3", "Other"];
-  const sortedClasses = classOrder.filter((c) => byClass[c]);
+  const sortedClasses = [
+    ...CLASSES.filter((className) => className !== "All" && byClass[className]),
+    ...Object.keys(byClass).filter((className) => !CLASSES.includes(className)).sort(),
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-[#f8f6fa]">
+      <SEO
+        title="Student Yearbook | Royal Gem Schools"
+        description="Celebrate the achievements, ambitions and memories of Royal Gem Schools students."
+        url="https://www.royalgemschools.com/yearbook"
+      />
       <Navbar />
-      {/* ── NAVBAR ─────────────────────────────────────────────────── */}
-      <nav className="mt-[8rem] bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            {/* <div className="w-9 h-9 rounded-xl bg-[#f056f0] flex items-center justify-center">
-              <FaGraduationCap className="text-white text-sm" />
-            </div>
-            <div className="leading-tight hidden sm:block">
-              <p className="font-bold text-gray-900 text-sm">Royal Gem Schools</p>
-              <p className="text-[10px] text-gray-400">Yearbook</p>
-            </div> */}
+      {/* ── HERO BANNER ────────────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-[#702b70] text-white">
+        <div aria-hidden="true" className="absolute -right-32 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-white/10" />
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-14 text-center sm:px-8 sm:py-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-white/85">
+            <FaGraduationCap className="text-[10px] text-[#f7a5f2]" /> {filterSession} Academic Session
           </div>
+          <h1 className="font-jost text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            Celebrating our <span className="text-[#f7a5f2]">Royal Gems</span>
+          </h1>
+          <p className="max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+            Celebrating the brilliant minds, big dreams, and unforgettable memories of our graduating students.
+          </p>
 
-          {/* Session tabs */}
-          <div className="flex items-center gap-1.5 bg-gray-100 rounded-xl p-1">
+          <div className="flex flex-wrap justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] p-1.5">
             {SESSIONS.map((s) => (
               <button
                 key={s}
-                onClick={() => setFilterSession(s)}
-                className={`text-xs font-semibold px-4 py-1.5 rounded-lg transition-all duration-200
-                  ${filterSession === s
-                    ? "bg-white text-[#f056f0] shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
-                  }`}
+                onClick={() => {
+                  if (filterSession !== s) {
+                    setLoading(true);
+                    setError("");
+                    setFilterSession(s);
+                  }
+                }}
+                aria-pressed={filterSession === s}
+                className={`rounded-xl px-3 py-2 text-xs font-semibold transition sm:px-4 ${
+                  filterSession === s
+                    ? "bg-white text-[#702b70]"
+                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                }`}
               >
                 {s}
               </button>
             ))}
           </div>
-        </div>
-      </nav>
-
-      {/* ── HERO BANNER ────────────────────────────────────────────── */}
-      <div className="bg-white border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col items-center text-center gap-4">
-          <div className="inline-flex items-center gap-2 bg-purple-50 border border-purple-100 text-[#f056f0] text-xs font-semibold px-4 py-1.5 rounded-full">
-            <FaGraduationCap className="text-[10px]" /> {filterSession} Academic Session
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 tracking-tight leading-none">
-            Class <span className="text-[#f056f0]">Yearbook</span>
-          </h1>
-          <p className="text-gray-400 text-base max-w-md leading-relaxed">
-            Celebrating the brilliant minds, big dreams, and unforgettable memories of our graduating students.
-          </p>
 
           {/* Stats */}
           {!loading && !error && (
@@ -262,19 +265,19 @@ export default function Yearbook() {
                 { value: entries.filter(e => e.isFeatured).length,  label: "Featured"  },
                 { value: sortedClasses.length,                      label: "Classes"   },
               ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <p className="text-2xl font-black text-gray-900">{s.value}</p>
-                  <p className="text-xs text-gray-400 uppercase tracking-wider">{s.label}</p>
+                <div key={s.label} className="min-w-20 text-center">
+                  <p className="font-jost text-2xl font-bold text-white">{s.value}</p>
+                  <p className="text-xs uppercase tracking-wider text-white/60">{s.label}</p>
                 </div>
               ))}
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {/* ── SEARCH & FILTER ────────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-6 py-5">
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-wrap gap-3 items-center">
+      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 md:px-10">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#ebe6ef] bg-white p-4 shadow-sm">
           {/* Search input */}
           <div className="relative flex-1 min-w-[200px]">
             <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-300 text-xs" />
@@ -283,9 +286,7 @@ export default function Yearbook() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, nickname or reg number…"
-              className="w-full h-10 pl-9 pr-10 rounded-xl border border-gray-200 bg-gray-50
-                         text-sm text-gray-700 placeholder-gray-300
-                         focus:outline-none focus:border-[#f056f0] focus:bg-white transition-all duration-200"
+              className="h-11 w-full rounded-xl border border-[#ebe6ef] bg-[#fbf9fc] pl-9 pr-10 text-sm text-[#30243a] placeholder:text-slate-400 transition focus:border-[#525fe1] focus:bg-white focus:outline-none"
             />
             {search && (
               <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500">
@@ -302,8 +303,8 @@ export default function Yearbook() {
                 onClick={() => setFilterClass(c)}
                 className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-all duration-200
                   ${filterClass === c
-                    ? "bg-[#f056f0] text-white border-[#f056f0] shadow-sm"
-                    : "bg-white text-gray-500 border-gray-200 hover:border-[#f056f0] hover:text-[#f056f0]"
+                    ? "border-[#702b70] bg-[#702b70] text-white"
+                    : "border-[#ebe6ef] bg-white text-slate-600 hover:border-[#f056f0] hover:text-[#702b70]"
                   }`}
               >
                 {c}
@@ -314,7 +315,7 @@ export default function Yearbook() {
       </div>
 
       {/* ── CONTENT ────────────────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-6 pb-20 flex flex-col gap-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 pb-20 sm:px-8 md:px-10">
 
         {/* Loading */}
         {loading && (
@@ -337,7 +338,7 @@ export default function Yearbook() {
             <p className="text-sm text-gray-400">{error}</p>
             <button
               onClick={() => load(filterSession)}
-              className="mt-2 px-6 py-2.5 bg-[#f056f0] text-white text-sm font-semibold rounded-full hover:bg-[#8a2a8a] transition-colors"
+              className="mt-2 rounded-full bg-[#f056f0] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#702b70]"
             >
               Try Again
             </button>
@@ -347,7 +348,7 @@ export default function Yearbook() {
         {/* Empty */}
         {!loading && !error && filtered.length === 0 && (
           <div className="bg-white rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center py-24 gap-3">
-            <div className="w-16 h-16 rounded-full bg-purple-50 flex items-center justify-center text-3xl">🎓</div>
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f7eef8] text-3xl">🎓</div>
             <p className="font-bold text-gray-800">No students found</p>
             <p className="text-sm text-gray-400">Try a different name, class, or session</p>
           </div>
@@ -361,7 +362,7 @@ export default function Yearbook() {
               <section className="flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <h2 className="font-bold text-gray-900 text-base flex items-center gap-2">
-                    <span className="text-amber-400">⭐</span> Featured Students
+                    <span className="text-[#f056f0]">⭐</span> Featured Students
                   </h2>
                   <div className="flex-1 h-px bg-gray-200" />
                   <span className="text-xs text-gray-400">{featured.length} student{featured.length !== 1 ? "s" : ""}</span>

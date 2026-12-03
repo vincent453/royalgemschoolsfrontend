@@ -31,29 +31,29 @@ const BlogPost = () => {
   }, [slugOrId]);
 
   return (
-    <div className="min-h-screen bg-[#E6EBEE]">
+    <div className="min-h-screen bg-[#f8f6fa]">
       <Navbar />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <Link to="/blog" className="inline-flex mb-6 text-sm font-semibold text-[#f056f0] hover:underline">
+      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+        <Link to="/blog" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[#702b70] transition hover:text-[#f056f0]">
           ← All news and events
         </Link>
         {loading ? (
-          <div className="bg-white rounded-2xl p-10 text-center text-gray-400">Loading blog post...</div>
+          <div className="rounded-2xl border border-[#ebe6ef] bg-white p-10 text-center text-slate-500">Loading news story...</div>
         ) : error ? (
-          <div role="alert" className="bg-white rounded-2xl p-10 text-center text-red-600">{error}</div>
+          <div role="alert" className="rounded-2xl border border-red-100 bg-white p-10 text-center text-red-600">{error}</div>
         ) : post ? (
-          <article className="bg-white rounded-2xl shadow-sm overflow-hidden">
-            {post.image && <img src={post.image} alt={post.title} className="w-full max-h-[28rem] object-cover" />}
-            <div className="p-6 sm:p-10">
-              <p className="font-dm-sans text-sm text-[#f056f0]">
+          <article className="overflow-hidden rounded-[1.75rem] border border-[#ebe6ef] bg-white shadow-[0_20px_56px_rgba(47,25,61,0.08)]">
+            {post.image && <img src={post.image} alt={post.title} className="max-h-[34rem] w-full object-cover" />}
+            <div className="p-6 sm:p-10 md:p-14">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#702b70]">
                 {post.category}{post.date ? ` · ${post.date}` : ""}
               </p>
-              <h1 className="font-jost font-bold text-3xl sm:text-4xl text-[#702b70] mt-3">{post.title}</h1>
-              <p className="font-dm-sans text-gray-600 leading-8 mt-6 whitespace-pre-wrap">{post.content}</p>
+              <h1 className="mt-4 font-jost text-3xl font-bold leading-tight tracking-tight text-[#24152d] sm:text-4xl md:text-5xl">{post.title}</h1>
+              <p className="mt-7 whitespace-pre-wrap text-base leading-8 text-slate-600 sm:text-lg">{post.content}</p>
             </div>
           </article>
         ) : (
-          <div className="bg-white rounded-2xl p-10 text-center text-gray-500">Blog post not found.</div>
+          <div className="rounded-2xl border border-[#ebe6ef] bg-white p-10 text-center text-slate-500">News story not found.</div>
         )}
       </main>
       <Footer />

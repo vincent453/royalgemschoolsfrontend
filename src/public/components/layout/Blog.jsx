@@ -1,17 +1,9 @@
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 import BlogCard from "../ui/BlogCard"
 import SectionHeader from "../ui/SectionHeader"
 
 const API = import.meta.env.VITE_API_URL || "https://royalgemschoolsbackend.vercel.app"
-
-const CATEGORY_COLORS = [
-  "text-[#525fe1]",
-  "text-[#f056f0]",
-  "text-[#0f6e56]",
-  "text-[#ba7517]",
-  "text-[#993c1d]",
-  "text-[#185fa5]",
-]
 
 const Blog = () => {
   const [posts, setPosts]   = useState([])
@@ -39,21 +31,14 @@ const Blog = () => {
     fetchPosts()
   }, [])
 
-  // derive a stable color per category
-  const categories = [...new Set(posts.map((p) => p.category))]
-  const getCategoryColor = (category) => {
-    const index = categories.indexOf(category)
-    return CATEGORY_COLORS[index % CATEGORY_COLORS.length]
-  }
-
   return (
-    <div className="mt-[5rem] px-[0rem] py:px-[5rem] md:px-[5rem]">
-      <SectionHeader
-        title="Latest Blog & news"
-        description="Discover the latest insights, tips, and stories from our educational community. Our blog features articles on a wide range of topics, including teaching strategies, student success stories, educational trends, and much more."
-      />
-
-      <div>
+    <section className="bg-[#f8f6fa] px-5 py-16 sm:px-8 md:px-10 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          title="Latest news and stories"
+          description="Discover the latest insights, tips, and stories from our educational community, including teaching strategies, student success stories, and school events."
+        />
+      <div aria-live="polite" aria-busy={loading}>
         {loading ? (
           <div className="flex items-center justify-center gap-3 py-20 text-gray-400">
             <svg className="w-6 h-6 animate-spin text-[#f056f0]" fill="none" viewBox="0 0 24 24">
@@ -67,14 +52,14 @@ const Blog = () => {
         ) : posts.length === 0 ? (
           <p className="text-center text-gray-400 font-dm-sans py-12">No posts yet.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 md:px-14 py-12">
+          <div className="grid grid-cols-1 gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <BlogCard
                 key={post._id}
                 image={post.image}
                 date={post.date}
                 category={post.category}
-                categoryColor={getCategoryColor(post.category)}
+                categoryColor="text-[#702b70]"
                 title={post.title}
                 href={`/blog/${post.slug || post._id}`}
               />
@@ -82,7 +67,13 @@ const Blog = () => {
           </div>
         )}
       </div>
-    </div>
+        <div className="mt-2 text-center">
+          <Link to="/blog" className="inline-flex items-center justify-center rounded-full border border-[#702b70] px-5 py-3 text-sm font-bold text-[#702b70] transition hover:bg-[#702b70] hover:text-white">
+            Explore all news
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }
 

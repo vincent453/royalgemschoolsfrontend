@@ -2,18 +2,18 @@ const FeatureCard = ({
   number,
   title,
   description,
-  bgColor = "bg-red-100",
-  textColor = "text-red-400",
+  bgColor = "bg-[#f7eef8]",
+  textColor = "text-[#702b70]",
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col gap-4 w-full hover:shadow-md transition-shadow duration-300">
+    <div className="group flex h-full w-full flex-col gap-5 rounded-2xl border border-[#ebe6ef] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#d9c6e0] hover:shadow-[0_16px_38px_rgba(47,25,61,0.08)]">
       <div className="flex items-center gap-4">
-        <div className={`flex items-center justify-center w-16 h-16 rounded-full ${bgColor} shrink-0`}>
-          <span className={`font-jost font-medium text-[1.8rem] ${textColor}`}>{number}</span>
+        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${bgColor}`}>
+          <span className={`font-jost text-lg font-bold ${textColor}`}>{number}</span>
         </div>
-        <h3 className="font-jost font-bold text-[#1a1a4b] text-[1.3rem] leading-snug">{title}</h3>
+        <h3 className="font-jost text-lg font-bold leading-snug text-[#24152d]">{title}</h3>
       </div>
-      <p className="font-dm-sans text-gray-700 text-lg leading-relaxed">{description}</p>
+      <p className="text-sm leading-6 text-slate-600">{description}</p>
     </div>
   );
 };

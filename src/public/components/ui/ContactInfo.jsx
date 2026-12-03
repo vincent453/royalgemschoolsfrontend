@@ -8,83 +8,76 @@ const contactCards = [
       "Headquarters: 15, Royal Gem Avenue, Ayonnusi Estate, off Sagamu Road, Ikorodu, Lagos State",
       "Abuja Annex: 6, Main Street, Suncity Estate, around Galadimawa, Abuja",
     ],
-    bg: "bg-rose-50",
-    iconBg: "bg-rose-100 text-rose-400",
-    href: null,
+    iconBg: "bg-[#f7eef8] text-[#702b70]",
   },
   {
     icon: <FaPhone />,
     title: "Telephone",
     lines: [
-      "+234 906 565 0959",
-      "+234 703 719 9498",
-      "+234 803 409 1055",
-      "WhatsApp: +234 703 719 9498",
+      { text: "+234 906 565 0959", href: "tel:+2349065650959" },
+      { text: "+234 703 719 9498", href: "tel:+2347037199498" },
+      { text: "+234 803 409 1055", href: "tel:+2348034091055" },
+      { text: "WhatsApp: +234 703 719 9498", href: "https://wa.me/2347037199498" },
     ],
-    bg: "bg-[#eef0ff]",
-    iconBg: "bg-[#dde0ff] text-[#525fe1]",
-    href: "tel:+2349065650959",
+    iconBg: "bg-[#eff0ff] text-[#525fe1]",
   },
   {
     icon: <FaGlobe />,
     title: "Visit Our Website",
-    lines: ["www.royalgemschools.com"],
-    bg: "bg-teal-50",
-    iconBg: "bg-teal-100 text-teal-500",
-    href: "https://www.royalgemschools.com",
+    lines: [{ text: "www.royalgemschools.com", href: "https://www.royalgemschools.com" }],
+    iconBg: "bg-[#f7eef8] text-[#f056f0]",
   },
 ]
 
-const ContactInfoCard = ({ icon, title, lines, bg, iconBg, href }) => (
+const ContactInfoCard = ({ icon, title, lines, iconBg }) => (
   <div
-    className={`${bg} flex flex-col items-center justify-center text-center
-                gap-4 sm:gap-5 py-8 px-5 sm:px-8 w-full rounded-2xl`}
+    className="flex h-full w-full flex-col items-start gap-5 rounded-2xl border border-[#ebe6ef] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(47,25,61,0.08)] sm:p-7"
   >
     {/* Icon */}
     <div
-      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center text-xl sm:text-2xl ${iconBg}`}
+      className={`flex h-12 w-12 items-center justify-center rounded-xl text-xl ${iconBg}`}
     >
       {icon}
     </div>
 
     {/* Title */}
-    <h3 className="font-jost font-bold text-[#1a1a4b] text-lg sm:text-xl">
+    <h3 className="font-jost text-xl font-bold text-[#24152d]">
       {title}
     </h3>
 
     {/* Lines */}
-    <div className="flex flex-col gap-1">
-      {lines.map((line, i) =>
-        href ? (
+    <div className="flex flex-col gap-2">
+      {lines.map((line, i) => {
+        const text = typeof line === "string" ? line : line.text;
+        const href = typeof line === "string" ? undefined : line.href;
+        return href ? (
           <a
             key={i}
             href={href}
-            className="font-dm-sans text-gray-500 text-sm sm:text-base break-words hover:text-[#f056f0] transition-colors duration-300"
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel={href.startsWith("http") ? "noreferrer" : undefined}
+            className="break-words text-sm leading-6 text-slate-600 transition-colors hover:text-[#702b70]"
           >
-            {line}
+            {text}
           </a>
         ) : (
           <p
             key={i}
-            className="font-dm-sans text-gray-500 text-sm sm:text-base"
+            className="text-sm leading-6 text-slate-600"
           >
-            {line}
+            {text}
           </p>
-        )
-      )}
+        );
+      })}
     </div>
   </div>
 )
 
 const ContactInfo = () => {
   return (
-    <div
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-                 gap-6 px-4 sm:px-8 md:px-12 lg:px-[7rem]
-                 mt-12 sm:mt-16 w-full"
-    >
-      {contactCards.map((card, index) => (
-        <ContactInfoCard key={index} {...card} />
+    <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-5 pt-10 sm:px-8 md:grid-cols-3 md:px-10 md:pt-14">
+      {contactCards.map((card) => (
+        <ContactInfoCard key={card.title} {...card} />
       ))}
     </div>
   )

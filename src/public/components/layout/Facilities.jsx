@@ -1,12 +1,12 @@
-import { FaChalkboardTeacher, FaFlask, FaMusic, FaBook, FaLaptop, FaPray } from 'react-icons/fa'
+import { FaChalkboardTeacher, FaFlask, FaMusic, FaBook, FaLaptop } from 'react-icons/fa'
 
 const facilities = [
   {
     icon: <FaChalkboardTeacher />,
     title: "Modern Classrooms",
     description: "Spacious, well-ventilated classrooms equipped with smart boards and learning aids to create an ideal learning environment.",
-    color: "bg-purple-50 text-[#f056f0]",
-    border: "border-purple-100",
+    color: "bg-[#f7eef8] text-[#702b70]",
+    border: "border-[#ebe6ef]",
   },
   {
     icon: <FaFlask />,
@@ -28,29 +28,29 @@ const facilities = [
         </ul>
       </>
     ),
-    color: "bg-blue-50 text-[#525fe1]",
-    border: "border-blue-100",
+    color: "bg-[#eff0ff] text-[#525fe1]",
+    border: "border-[#e3e5ff]",
   },
   {
     icon: <FaLaptop />,
     title: "ICT / Computer Lab",
     description: "A modern computer lab providing students with hands-on digital skills, coding practice, and internet-based learning.",
-    color: "bg-green-50 text-green-500",
-    border: "border-green-100",
+    color: "bg-[#f7eef8] text-[#f056f0]",
+    border: "border-[#ebe6ef]",
   },
   {
     icon: <FaBook />,
     title: "Library",
     description: "A well-stocked library filled with textbooks, storybooks, and reference materials to nurture a love for reading.",
-    color: "bg-yellow-50 text-yellow-500",
-    border: "border-yellow-100",
+    color: "bg-[#eff0ff] text-[#525fe1]",
+    border: "border-[#e3e5ff]",
   },
   {
     icon: <FaMusic />,
     title: "Music & Arts Room",
     description: "A dedicated space for creative expression through music, visual arts, and cultural performances.",
-    color: "bg-pink-50 text-pink-500",
-    border: "border-pink-100",
+    color: "bg-[#f7eef8] text-[#702b70]",
+    border: "border-[#ebe6ef]",
   },
 ]
 
@@ -77,7 +77,7 @@ const FacilityCard = ({ icon, title, description, color, border }) => (
 
 const Facilities = () => {
   return (
-    <section className="py-16 px-6 md:px-[7rem] bg-white">
+    <section className="bg-white px-5 py-16 sm:px-8 md:px-10 md:py-20">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
 
         {/* Header */}

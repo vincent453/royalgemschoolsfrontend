@@ -8,14 +8,7 @@ import SEO from "../components/layout/SEO"
 
 const API = import.meta.env.VITE_API_URL || "https://royalgemschoolsbackend.vercel.app"
 
-const CATEGORY_COLORS = [
-  "text-[#525fe1]",
-  "text-[#f056f0]",
-  "text-[#0f6e56]",
-  "text-[#ba7517]",
-  "text-[#993c1d]",
-  "text-[#185fa5]",
-]
+const CATEGORY_COLORS = ["text-[#702b70]", "text-[#525fe1]", "text-[#f056f0]"]
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -51,6 +44,15 @@ const getAuthHeaders = () => ({
   Authorization: `Bearer ${getToken()}`,
 })
 
+const requestBlogPosts = async () => {
+  const response = await fetch(`${API}/api/blog`)
+  if (!response.ok) {
+    throw new Error("Failed to fetch blog posts")
+  }
+  const data = await response.json()
+  return Array.isArray(data) ? data : data.posts || []
+}
+
 // ─────────────────────────────────────────────
 // Blog Page
 // ─────────────────────────────────────────────
@@ -72,15 +74,7 @@ const Blog = () => {
       setLoading(true)
       setError("")
 
-      const response = await fetch(`${API}/api/blog`)
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch blog posts")
-      }
-
-      const data = await response.json()
-
-      setPosts(Array.isArray(data) ? data : data.posts || [])
+      setPosts(await requestBlogPosts())
     } catch (error) {
       console.error(error)
       setError("Could not load blog posts. Please try again.")
@@ -124,8 +118,18 @@ const Blog = () => {
   // ─────────────────────────────────────────────
 
   useEffect(() => {
-    fetchPosts()
-  }, [fetchPosts])
+    let active = true
+    requestBlogPosts()
+      .then((data) => { if (active) setPosts(data) })
+      .catch((error) => {
+        if (active) {
+          console.error(error)
+          setError("Could not load blog posts. Please try again.")
+        }
+      })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
 
   // ─────────────────────────────────────────────
   // Categories
@@ -158,7 +162,7 @@ const Blog = () => {
   // ─────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#f8f6fa]">
       <SEO
   title="School News & Events | Royal Gem School"
   description="Stay updated with school news, announcements, achievements, and upcoming events."
@@ -168,32 +172,30 @@ const Blog = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="bg-[#702b70] py-16 px-4 text-center mt-[5rem]">
-        <p className="font-dm-sans text-purple-200 text-sm tracking-widest uppercase mb-3">
-          Our Blog
-        </p>
-
-        <h1 className="font-jost font-bold text-white text-3xl sm:text-4xl md:text-5xl mb-4">
-          News & Insights
-        </h1>
-
-        <p className="font-dm-sans text-purple-100 text-base sm:text-lg max-w-xl mx-auto">
-          Stories, updates, and ideas from the Royal Gem Schools community.
-        </p>
+      <section className="relative isolate overflow-hidden bg-[#702b70] px-5 py-14 text-white sm:px-8 sm:py-20">
+        <div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 h-96 w-96 rounded-full border border-white/10" />
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#f7a5f2]">Royal Gem community</p>
+          <h1 className="mt-4 font-jost text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">News &amp; events</h1>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
+            Stories, updates, achievements and ideas from the Royal Gem Schools community.
+          </p>
+        </div>
       </section>
 
       {/* Categories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-14 py-8">
-        <div className="flex flex-wrap gap-3">
+      <section className="mx-auto max-w-7xl px-5 py-7 sm:px-8 md:px-10">
+        <div className="flex flex-wrap gap-2">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-4 py-2 rounded-full border text-sm font-semibold transition-all duration-300 cursor-pointer
+              aria-pressed={activeCategory === category}
+              className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200
                 ${
                   activeCategory === category
-                    ? "bg-[#f056f0] text-white border-[#f056f0]"
-                    : "bg-white text-gray-600 border-gray-200 hover:border-[#f056f0] hover:text-[#f056f0]"
+                    ? "border-[#702b70] bg-[#702b70] text-white"
+                    : "border-[#ebe6ef] bg-white text-slate-600 hover:border-[#f056f0] hover:text-[#702b70]"
                 }`}
             >
               {category}
@@ -203,7 +205,7 @@ const Blog = () => {
       </section>
 
       {/* Blog Posts */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-14 pb-20">
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 md:px-10">
         {loading ? (
           <div className="flex items-center justify-center gap-3 py-32 text-gray-400">
             <svg

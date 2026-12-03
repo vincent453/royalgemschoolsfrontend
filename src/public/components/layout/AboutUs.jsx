@@ -2,10 +2,11 @@ import ImageTextSection from "../ui/ImageText";
 
 const AboutUs = ({ image }) => {
   return (
-    <section className="w-full">
-      <div className="flex flex-col items-center gap-10 px-4 py-12 md:px-20 lg:flex-row">
+    <section className="w-full bg-white px-5 sm:px-8 md:px-10">
+      <div className="mx-auto max-w-7xl">
         <ImageTextSection
           image={image}
+          imageAlt="Royal Gem School community and learning environment"
           imageLeft={true}
           title="Brief History of Our School"
           titleColor="text-[#f056f0]"

@@ -1,13 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import Footer from '../components/layout/Foooter'
 import Navbar from '../components/layout/Navbar'
 import bg from '../../assets/img/musicclass.jpeg'
-import { useNavigate } from 'react-router-dom'
 import SEO from '../components/layout/SEO'
 
-const Sparkle = ({ size = 16, color = '#f5c518', style = {} }) => (
+const Sparkle = ({ size = 16, color = '#f056f0', style = {} }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={style}>
     <path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" />
   </svg>
@@ -17,7 +16,7 @@ const Star = ({ style = {} }) => (
   <svg width="22" height="22" viewBox="0 0 22 22" fill="none" style={style}>
     <path
       d="M11 1l2.3 7.1H21l-6.2 4.5 2.4 7.1L11 15.2 4.8 19.7l2.4-7.1L1 8.1h7.7z"
-      fill="#f5c518" stroke="#f5c518" strokeWidth="1" strokeLinejoin="round"
+      fill="#f056f0" stroke="#f056f0" strokeWidth="1" strokeLinejoin="round"
     />
   </svg>
 )
@@ -59,8 +58,7 @@ const faqs = [
 
 export default function Admissions() {
   const faqRefs = useRef([])
-  const navigate = useNavigate()
-
+  const [openFaq, setOpenFaq] = useState(null)
   useEffect(() => {
     AOS.init({ duration: 800, easing: 'ease-in-out', once: true, offset: 80 })
     faqRefs.current.forEach(r => { if (r) r.style.maxHeight = '0px' })
@@ -68,9 +66,10 @@ export default function Admissions() {
 
   const toggleFaq = (i) => {
     const el = faqRefs.current[i]
-    const isOpen = el.style.maxHeight && el.style.maxHeight !== '0px'
+    const isOpen = openFaq === i
     faqRefs.current.forEach(r => { if (r) r.style.maxHeight = '0px' })
-    if (!isOpen) el.style.maxHeight = el.scrollHeight + 'px'
+    if (!isOpen && el) el.style.maxHeight = el.scrollHeight + 'px'
+    setOpenFaq(isOpen ? null : i)
   }
 
   return (
@@ -83,21 +82,19 @@ export default function Admissions() {
       />
 
       {/* ── Navbar ── */}
-      <div className="mt-24">
-        <Navbar />
-      </div>
+      <Navbar />
 
       {/* ── Hero ── */}
       <div
-        className="relative flex items-center justify-evenly overflow-hidden mt-8 px-[5%] py-16 md:py-20 text-center flex-col"
+        className="relative isolate flex flex-col items-center justify-evenly overflow-hidden px-5 py-16 text-center sm:px-8 md:py-20"
         style={{ backgroundImage: `url(${bg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
-        <div className="absolute inset-0 bg-black/80 z-0" />
+        <div aria-hidden="true" className="absolute inset-0 z-0 bg-gradient-to-r from-[#24152d]/95 via-[#24152d]/82 to-[#24152d]/55" />
         <div className="relative z-10 w-full max-w-3xl mx-auto">
           {/* Decorative sparkles */}
-          <Sparkle size={20} color="#f5c518" style={{ position: 'absolute', top: 40, left: '8%' }} />
+          <Sparkle size={20} color="#f056f0" style={{ position: 'absolute', top: 40, left: '8%' }} />
           <Sparkle size={12} color="#f056f0" style={{ position: 'absolute', top: 100, left: '15%' }} />
-          <Sparkle size={24} color="#f5c518" style={{ position: 'absolute', top: 60, right: '10%' }} />
+          <Sparkle size={24} color="#525fe1" style={{ position: 'absolute', top: 60, right: '10%' }} />
           <Sparkle size={14} color="#f056f0" style={{ position: 'absolute', bottom: 80, right: '18%' }} />
           <Star style={{ position: 'absolute', bottom: 60, left: '12%' }} />
 
@@ -113,7 +110,7 @@ export default function Admissions() {
 
           {/* Heading */}
           <div data-aos="fade-up" data-aos-delay="100">
-            <h1 className="font-extrabold text-white leading-tight mb-5 text-4xl sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            <h1 className="mb-5 font-jost text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Begin Your Child's<br />
               <span className="text-[#f056f0]">Extraordinary Journey</span>
             </h1>
@@ -129,10 +126,10 @@ export default function Admissions() {
           {/* Buttons */}
           <div data-aos="fade-up" data-aos-delay="300">
             <div className="flex flex-col sm:flex-row gap-3 flex-wrap justify-center">
-              <a href="#apply" className="bg-[#f056f0] text-white border-2 border-[#f056f0] rounded-full px-8 py-3 font-semibold text-sm hover:bg-[#7b1fa2] hover:border-[#7b1fa2] hover:-translate-y-0.5 transition-all duration-300 text-center" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <a href="#apply" className="rounded-full border-2 border-[#f056f0] bg-[#f056f0] px-8 py-3 text-center text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#702b70]">
                 Apply Now
               </a>
-              <a href="#process" className="bg-transparent text-[#f056f0] border-2 border-[#f056f0] rounded-full px-8 py-3 font-semibold text-sm hover:bg-[#f056f0]/7 hover:-translate-y-0.5 transition-all duration-300 text-center" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <a href="#process" className="rounded-full border-2 border-white/50 bg-transparent px-8 py-3 text-center text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10">
                 See Admission Process
               </a>
             </div>
@@ -148,7 +145,7 @@ export default function Admissions() {
                 { num: '2026', label: 'Ikorodu Secondary Planned' },
               ].map((s, i) => (
                 <div className="text-center min-w-[80px]" key={s.label} data-aos="zoom-in" data-aos-delay={450 + i * 80}>
-                  <span className="block font-extrabold text-2xl sm:text-3xl text-[#f056f0]" style={{ fontFamily: "'Poppins', sans-serif" }}>{s.num}</span>
+                  <span className="block font-jost text-2xl font-bold text-[#f7a5f2] sm:text-3xl">{s.num}</span>
                   <span className="block text-xs text-gray-400 mt-0.5">{s.label}</span>
                 </div>
               ))}
@@ -161,7 +158,7 @@ export default function Admissions() {
       <section className="px-[5%] py-16 md:py-20">
         <div data-aos="fade-up">
           <span className="block text-center text-xs font-semibold text-[#f056f0] uppercase tracking-widest mb-3">Why Royal Gem?</span>
-          <h2 className="text-center font-extrabold text-3xl sm:text-4xl text-[#1a1a2e] leading-tight mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <h2 className="mb-3 text-center font-jost text-3xl font-bold leading-tight tracking-tight text-[#24152d] sm:text-4xl">
             A School That <span className="text-[#f056f0]">Truly Cares</span>
           </h2>
           <p className="text-center text-[#777] text-sm max-w-xl mx-auto leading-relaxed mb-14">
@@ -177,13 +174,13 @@ export default function Admissions() {
           ].map((c, i) => (
             <div
               key={c.num}
-              className="bg-white border border-[#f0e0f0] rounded-2xl p-7 relative hover:border-[#f056f0] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(160,51,160,0.1)] transition-all duration-300"
+              className="relative rounded-2xl border border-[#ebe6ef] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#d9c6e0] hover:shadow-[0_16px_38px_rgba(47,25,61,0.08)]"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
-              <span className="absolute top-4 right-5 font-black text-5xl text-[#f056f0]/[0.08] leading-none select-none" style={{ fontFamily: "'Poppins', sans-serif" }}>{c.num}</span>
+              <span className="absolute right-5 top-4 select-none font-jost text-5xl font-bold leading-none text-[#702b70]/[0.08]">{c.num}</span>
               <span className="text-3xl mb-4 block">{c.icon}</span>
-              <div className="font-bold text-[17px] text-[#1a1a2e] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>{c.title}</div>
+              <div className="mb-2 font-jost text-lg font-bold text-[#24152d]">{c.title}</div>
               <div className="text-sm text-[#777] leading-relaxed">{c.desc}</div>
             </div>
           ))}
@@ -191,10 +188,10 @@ export default function Admissions() {
       </section>
 
       {/* ── Admissions Process ── */}
-      <section className="px-[5%] py-16 md:py-20 bg-gradient-to-br from-[#f8f0ff] to-[#fdf5ff]" id="process">
+      <section className="overflow-x-clip bg-[#f8f6fa] px-5 py-16 sm:px-8 md:px-10 md:py-20" id="process">
         <div data-aos="fade-up">
           <span className="block text-center text-xs font-semibold text-[#f056f0] uppercase tracking-widest mb-3">Step by Step</span>
-          <h2 className="text-center font-extrabold text-3xl sm:text-4xl text-[#1a1a2e] leading-tight mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <h2 className="mb-3 text-center font-jost text-3xl font-bold leading-tight tracking-tight text-[#24152d] sm:text-4xl">
             Our <span className="text-[#f056f0]">Admissions Process</span>
           </h2>
           <p className="text-center text-[#777] text-sm max-w-xl mx-auto leading-relaxed mb-14">
@@ -205,13 +202,13 @@ export default function Admissions() {
           {steps.map((s, i) => (
             <div
               key={s.num}
-              className="bg-white border border-[#f0e0f0] rounded-2xl p-7 relative hover:border-[#f056f0] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(160,51,160,0.1)] transition-all duration-300"
+              className="relative rounded-2xl border border-[#ebe6ef] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#d9c6e0] hover:shadow-[0_16px_38px_rgba(47,25,61,0.08)]"
               data-aos={i % 2 === 0 ? 'fade-right' : 'fade-left'}
               data-aos-delay={i * 80}
             >
-              <span className="absolute top-4 right-5 font-black text-5xl text-[#f056f0]/[0.08] leading-none select-none" style={{ fontFamily: "'Poppins', sans-serif" }}>{s.num}</span>
+              <span className="absolute right-5 top-4 select-none font-jost text-5xl font-bold leading-none text-[#702b70]/[0.08]">{s.num}</span>
               <span className="text-3xl mb-4 block">{s.icon}</span>
-              <div className="font-bold text-[17px] text-[#1a1a2e] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>{s.title}</div>
+              <div className="mb-2 font-jost text-lg font-bold text-[#24152d]">{s.title}</div>
               <div className="text-sm text-[#777] leading-relaxed">{s.desc}</div>
             </div>
           ))}
@@ -221,12 +218,12 @@ export default function Admissions() {
       {/* ── Important Dates banner ── */}
       <div id="prospectus" className="py-12 sm:py-16 bg-white overflow-hidden scroll-mt-24">
         <div
-          className="bg-gradient-to-r from-[#f056f0] to-[#7b1fa2] rounded-none sm:rounded-3xl mx-0 sm:mx-[5%] px-[5%] py-12 flex flex-col lg:flex-row gap-8 items-start lg:items-center justify-between"
+          className="mx-5 flex flex-col items-start justify-between gap-8 rounded-3xl bg-[#702b70] px-6 py-10 sm:mx-8 sm:px-10 sm:py-12 lg:mx-auto lg:max-w-7xl lg:flex-row lg:items-center"
           data-aos="zoom-in"
         >
           <div data-aos="fade-right" data-aos-delay="100" className="flex-1">
-            <Sparkle size={14} color="#f5c518" style={{ marginBottom: 12 }} />
-            <h2 className="font-extrabold text-2xl sm:text-3xl text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>2026/2027 Admissions</h2>
+            <Sparkle size={14} color="#f7a5f2" style={{ marginBottom: 12 }} />
+            <h2 className="mb-2 font-jost text-2xl font-bold text-white sm:text-3xl">2026/2027 Admissions</h2>
             <p className="text-sm text-white/75 max-w-sm leading-relaxed">
               Mark your calendar — don't miss the application windows for each term of the new academic year.
             </p>
@@ -247,12 +244,12 @@ export default function Admissions() {
             ].map((d, i) => (
               <div
                 key={d.label}
-                className="bg-white/10 border border-white/20 rounded-2xl px-4 py-4 text-center"
+                className="rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-4 text-center"
                 data-aos="flip-up"
                 data-aos-delay={100 + i * 80}
               >
                 <div className="text-[11px] text-white/65 uppercase tracking-wide">{d.label}</div>
-                <div className="font-bold text-base text-white mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>{d.val}</div>
+                <div className="mt-1 font-jost text-base font-bold text-white">{d.val}</div>
               </div>
             ))}
           </div>
@@ -263,7 +260,7 @@ export default function Admissions() {
       <section className="px-[5%] py-16 md:py-20" id="requirements">
         <div data-aos="fade-up">
           <span className="block text-center text-xs font-semibold text-[#f056f0] uppercase tracking-widest mb-3">Checklist</span>
-          <h2 className="text-center font-extrabold text-3xl sm:text-4xl text-[#1a1a2e] leading-tight mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <h2 className="mb-3 text-center font-jost text-3xl font-bold leading-tight tracking-tight text-[#24152d] sm:text-4xl">
             Required <span className="text-[#f056f0]">Documents</span>
           </h2>
           <p className="text-center text-[#777] text-sm max-w-xl mx-auto leading-relaxed mb-14">
@@ -280,7 +277,7 @@ export default function Admissions() {
             >
               <CheckIcon />
               <div className="flex-1">
-                <div className="font-semibold text-sm text-[#1a1a2e]" style={{ fontFamily: "'Poppins', sans-serif" }}>{r.label}</div>
+                <div className="font-jost text-sm font-semibold text-[#24152d]">{r.label}</div>
                 {r.note && <div className="text-xs text-gray-400 mt-0.5">{r.note}</div>}
               </div>
             </div>
@@ -289,10 +286,10 @@ export default function Admissions() {
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="px-[5%] py-16 md:py-20 scroll-mt-24">
+      <section id="faq" className="scroll-mt-24 bg-[#f8f6fa] px-5 py-16 sm:px-8 md:px-10 md:py-20">
         <div data-aos="fade-up">
           <span className="block text-center text-xs font-semibold text-[#f056f0] uppercase tracking-widest mb-3">Got Questions?</span>
-          <h2 className="text-center font-extrabold text-3xl sm:text-4xl text-[#1a1a2e] leading-tight mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <h2 className="mb-3 text-center font-jost text-3xl font-bold leading-tight tracking-tight text-[#24152d] sm:text-4xl">
             Frequently Asked <span className="text-[#f056f0]">Questions</span>
           </h2>
           <p className="text-center text-[#777] text-sm max-w-xl mx-auto leading-relaxed mb-14">
@@ -303,18 +300,28 @@ export default function Admissions() {
           {faqs.map((f, i) => (
             <div
               key={i}
-              className="bg-white border border-[#ede0f5] rounded-2xl overflow-hidden hover:border-[#f056f0] transition-colors duration-200"
+              className="overflow-hidden rounded-2xl border border-[#ebe6ef] bg-white transition-colors duration-200 hover:border-[#f056f0]"
               data-aos="fade-up"
               data-aos-delay={i * 80}
             >
               <button
+                id={`admissions-question-${i}`}
+                type="button"
+                aria-expanded={openFaq === i}
+                aria-controls={`admissions-answer-${i}`}
                 className="w-full bg-transparent border-none cursor-pointer flex items-center justify-between gap-4 px-6 py-5 text-left"
                 onClick={() => toggleFaq(i)}
               >
-                <span className="font-semibold text-[15px] text-[#1a1a2e]" style={{ fontFamily: "'Poppins', sans-serif" }}>{f.q}</span>
-                <span className="w-7 h-7 rounded-full shrink-0 bg-[#f056f0]/10 text-[#f056f0] flex items-center justify-center text-lg leading-none transition-transform duration-300">+</span>
+                <span className="font-jost text-base font-semibold text-[#24152d]">{f.q}</span>
+                <span aria-hidden="true" className="w-7 h-7 rounded-full shrink-0 bg-[#f056f0]/10 text-[#f056f0] flex items-center justify-center text-lg leading-none transition-transform duration-300">
+                  {openFaq === i ? "−" : "+"}
+                </span>
               </button>
               <div
+                id={`admissions-answer-${i}`}
+                role="region"
+                aria-labelledby={`admissions-question-${i}`}
+                aria-hidden={openFaq !== i}
                 className="overflow-hidden transition-all duration-[350ms] ease-in-out"
                 style={{ maxHeight: 0 }}
                 ref={el => faqRefs.current[i] = el}
@@ -328,12 +335,12 @@ export default function Admissions() {
 
       {/* ── Final CTA ── */}
       <div
-        className="text-center px-[5%] py-24 bg-gradient-to-br from-[#f8f0ff] via-[#fff9e6] to-[#f3e8ff]"
+        className="bg-[#eff0ff] px-5 py-20 text-center sm:px-8"
         id="apply"
       >
         <div data-aos="zoom-in">
-          <Sparkle size={18} color="#f5c518" style={{ display: 'inline-block', marginBottom: 16 }} />
-          <h2 className="font-extrabold text-3xl sm:text-4xl text-[#1a1a2e] mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <Sparkle size={18} color="#702b70" style={{ display: 'inline-block', marginBottom: 16 }} />
+          <h2 className="mb-4 font-jost text-3xl font-bold text-[#24152d] sm:text-4xl">
             Ready to Join the<br /><span className="text-[#f056f0]">Royal Gem Family?</span>
           </h2>
           <p className="text-sm text-[#777] max-w-sm mx-auto leading-relaxed mb-9">
@@ -348,15 +355,13 @@ export default function Admissions() {
               href="https://wa.me/2347037199498"
               target="_blank"
               rel="noreferrer"
-              className="bg-[#f056f0] text-white border-2 border-[#f056f0] rounded-full px-8 py-3 font-semibold text-sm hover:bg-[#7b1fa2] hover:border-[#7b1fa2] hover:-translate-y-0.5 transition-all duration-300 text-center"
-              style={{ fontFamily: "'Poppins', sans-serif" }}
+              className="rounded-full border-2 border-[#f056f0] bg-[#f056f0] px-8 py-3 text-center text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#702b70] hover:bg-[#702b70]"
             >
               Chat with Admissions
             </a>
             <a
               href="tel:+2349065650959"
-              className="bg-transparent text-[#f056f0] border-2 border-[#f056f0] rounded-full px-8 py-3 font-semibold text-sm hover:bg-[#f056f0]/7 hover:-translate-y-0.5 transition-all duration-300 text-center"
-              style={{ fontFamily: "'Poppins', sans-serif" }}
+              className="rounded-full border-2 border-[#702b70] bg-transparent px-8 py-3 text-center text-sm font-bold text-[#702b70] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
             >
               Call Admissions
             </a>
@@ -380,9 +385,7 @@ export default function Admissions() {
         </div>
       </div>
 
-      <div className="mt-20">
-        <Footer />
-      </div>
+      <Footer />
     </>
   )
 }
