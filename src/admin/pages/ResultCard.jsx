@@ -232,9 +232,9 @@ export default function BellaReportCard() {
               ROYAL GEM MATHEMATICAL SCHOOLS
             </h1>
             <div className="py-1 text-[12px] font-bold leading-tight">
-              <p>Main address: 15, Royal Gem Avenue, Ayonnusi Estate, off Sagamu Road, Ikorudu, Lagos State</p>
-              <p>Annex: 6, Main Street, Suncity Estate, Galadimawa District, Abuja</p>
-              <p>E-mail: school.royalgem@gmail.com. Tel No: 07037199498, 08034091055</p>
+              <p>MAIN ADDRESS: 15, Royal Gem Avenue, Ayonnusi Estate, off Sagamu Road, Ikorudu, Lagos State</p>
+              <p>ANNEX: 6, Main Street, Suncity Estate, Galadimawa District, Abuja</p>
+              <p>E-MAIL: school.royalgem@gmail.com. TEL NO: 07037199498, 08034091055</p>
             </div>
             <p className="bg-[#b00080] px-1 py-1 text-[14px] font-bold text-white">
               REPORT SHEET FOR {termName}, {result.session ?? ""} ACADEMIC SESSION.
@@ -318,9 +318,9 @@ export default function BellaReportCard() {
         </table>
 
         <div className="grid grid-cols-[30%_1fr] border-b border-black text-[10px] font-bold leading-tight">
-          <div className="border-r border-black px-2 py-1">No. Of Subjects: {noOfSubjects}</div>
+          <div className="border-r border-black px-2 py-1">NO. OF SUBJECTS: {noOfSubjects}</div>
           <div className="px-2 py-1">
-            Grading: 85 - 100 = Excellent; 70 - 84 = Good; 60 - 69 = Good; 50 - 59 = Average; 40 - 49 = Fair; 0 - 39 = Below = Poor
+            GRADING: 85 - 100 = EXCELLENT; 70 - 84 = GOOD; 60 - 69 = GOOD; 50 - 59 = AVERAGE; 40 - 49 = FAIR; 0 - 39 = BELOW = POOR
           </div>
         </div>
 
@@ -382,7 +382,6 @@ export default function BellaReportCard() {
               <td rowSpan={3} className="border border-black p-1 text-center align-middle">
                 <div className="border-2 border-[#b00080] p-1 text-[#b00080]">
                   <img src={stampSignature || signature} alt="Principal stamp and signature" className="mx-auto h-[74px] w-full object-contain" />
-                  <p className="border-t border-[#b00080] pt-1 text-[9px] font-bold">PRINCIPAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE</p>
                 </div>
               </td>
             </tr>
