@@ -166,7 +166,10 @@ export default function BellaReportCard() {
     ...psychomotor,
     { label: "CIRCLE TIME", rating: inclusiveRating("Circle Time") },
     { label: "READING", rating: inclusiveRating("Reading") },
-    { label: "INCLUSIVE LEARNING ACTIVITIES", rating: inclusiveRating("Inclusive Learning Activities") },
+    {
+      label: "INCLUSIVE LEARNING ACTIVITIES",
+      rating: inclusiveRating("Inclusive Learning Activities") || inclusiveRating("Practical Life Exercise"),
+    },
   ];
   const noOfSubjects  = subjects.filter(s => !s.isHeader).length;
   const finalGrade    = getFinalRemark(result.average);
