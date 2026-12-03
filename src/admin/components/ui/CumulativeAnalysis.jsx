@@ -5,7 +5,7 @@ Chart.register(...registerables);
 
 const COLORS = ["#a13ea1", "#2563eb", "#059669", "#d97706", "#dc2626", "#0891b2"];
 
-export default function CumulativeAnalysis({ studentId }) {
+export default function CumulativeAnalysis({ studentId, isPortal = false }) {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
   const [analysis, setAnalysis] = useState(null);
@@ -14,8 +14,11 @@ export default function CumulativeAnalysis({ studentId }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    fetch(`https://royalgemschoolsbackend.vercel.app/api/results/cumulative/${studentId}`, {
+    const token = localStorage.getItem(isPortal ? "portalToken" : "token");
+    const url = isPortal
+      ? "https://royalgemschoolsbackend.vercel.app/api/results/portal/cumulative"
+      : `https://royalgemschoolsbackend.vercel.app/api/results/cumulative/${studentId}`;
+    fetch(url, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (response) => {
@@ -26,7 +29,7 @@ export default function CumulativeAnalysis({ studentId }) {
       .then(setAnalysis)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [studentId]);
+  }, [studentId, isPortal]);
 
   useEffect(() => {
     if (!analysis || !canvasRef.current) return;

@@ -40,7 +40,7 @@ export default function ParentDashboard() {
 
         const [studentRes, resultsRes] = await Promise.all([
           fetch(`${API}/api/students/${studentId}`,       { headers: { Authorization: `Bearer ${token}` } }),
-          fetch(`${API}/api/results?student=${studentId}`,{ headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/api/results/portal/me`,           { headers: { Authorization: `Bearer ${token}` } }),
         ]);
 
         if (studentRes.ok) {

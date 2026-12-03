@@ -70,9 +70,10 @@ export default function BellaReportCard() {
   const loadData = () => {
     setLoading(true);
     setError(null);
-    const token = localStorage.getItem("token");
+    const portalView = window.location.pathname.startsWith("/portal/results/");
+    const token = localStorage.getItem(portalView ? "portalToken" : "token");
     const url   = id
-      ? `https://royalgemschoolsbackend.vercel.app/api/results/${id}`
+      ? `https://royalgemschoolsbackend.vercel.app/api/results/${portalView ? `portal/${id}` : id}`
       : `https://royalgemschoolsbackend.vercel.app/api/results`;
 
     fetch(url, {
@@ -387,7 +388,7 @@ export default function BellaReportCard() {
         </div>
       </div>
 
-      {student?._id && <CumulativeAnalysis studentId={student._id} />}
+      {student?._id && <CumulativeAnalysis studentId={student._id} isPortal={window.location.pathname.startsWith("/portal/results/")} />}
     </div>
   );
 }
