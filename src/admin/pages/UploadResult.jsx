@@ -76,9 +76,9 @@ const DEFAULT_PSYCHOMOTOR = [
 ];
 
 const DEFAULT_INCLUSIVE = [
-  { label: "Practical Life Exercise", rating: "" },
-  { label: "Reading",                 rating: "" },
-  { label: "Circle Time",             rating: "" },
+  { label: "Circle Time",                 rating: "" },
+  { label: "Reading",                     rating: "" },
+  { label: "Inclusive Learning Activities", rating: "" },
 ];
 
 const UploadResult = () => {

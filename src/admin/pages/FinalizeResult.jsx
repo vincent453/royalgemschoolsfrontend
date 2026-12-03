@@ -16,7 +16,7 @@ const PSYCHOMOTOR = [
   "Handwriting", "Games / Sports", "Handling of Learning Materials", "Public Speaking",
 ];
 const INCLUSIVE = [
-  "Practical Life Exercise", "Reading", "Circle Time",
+  "Circle Time", "Reading", "Inclusive Learning Activities",
 ];
 
 const ratingColor = (r) => {

@@ -159,6 +159,15 @@ export default function BellaReportCard() {
   // Dispositions — backend stores as { label, rating }
   const affective   = result.affectiveDispositions      ?? [];
   const psychomotor = result.psychomotorDispositions     ?? [];
+  const inclusive   = result.inclusiveLearningActivities  ?? [];
+  const inclusiveRating = (label) =>
+    inclusive.find((item) => item.label?.trim().toLowerCase() === label.toLowerCase())?.rating ?? "";
+  const psychomotorRows = [
+    ...psychomotor,
+    { label: "CIRCLE TIME", rating: inclusiveRating("Circle Time") },
+    { label: "READING", rating: inclusiveRating("Reading") },
+    { label: "INCLUSIVE LEARNING ACTIVITIES", rating: inclusiveRating("Inclusive Learning Activities") },
+  ];
   const noOfSubjects  = subjects.filter(s => !s.isHeader).length;
   const finalGrade    = getFinalRemark(result.average);
   const termName = {
@@ -332,15 +341,15 @@ export default function BellaReportCard() {
             </tr>
           </thead>
           <tbody>
-            {Array.from({ length: Math.max(affective.length, psychomotor.length, ratingKeys.length) }).map((_, i) => {
+            {Array.from({ length: Math.max(affective.length, psychomotorRows.length, ratingKeys.length) }).map((_, i) => {
               const a = affective[i];
-              const p = psychomotor[i];
+              const p = psychomotorRows[i];
               const key = ratingKeys[i];
               return (
                 <tr key={i}>
-                  <Cell bold={!!a}>{a?.label ?? ""}</Cell>
+                  <Cell bold={!!a} className="uppercase">{a?.label ?? ""}</Cell>
                   <Cell center>{a?.rating ?? ""}</Cell>
-                  <Cell bold={!!p}>{p?.label ?? ""}</Cell>
+                  <Cell bold={!!p} className="uppercase">{p?.label ?? ""}</Cell>
                   <Cell center>{p?.rating ?? ""}</Cell>
                   <Cell bold={!!key}>{key?.label ?? ""}</Cell>
                   <Cell center>{key?.rating ?? ""}</Cell>
