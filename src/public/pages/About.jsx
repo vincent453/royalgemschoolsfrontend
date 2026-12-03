@@ -59,7 +59,7 @@ const About = () => {
   title="About Royal Gem School"
   description="Learn about Royal Gem School, our vision, mission, values, and commitment to academic excellence."
   keywords="about royal gem school, school mission, school vision"
-  url="https://royalgemschools.com/about"
+  url="https://www.royalgemschools.com/about"
 />
     <div className="overflow-x-hidden">
 

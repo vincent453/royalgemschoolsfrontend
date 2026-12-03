@@ -167,7 +167,7 @@ const Blog = () => {
   title="School News & Events | Royal Gem School"
   description="Stay updated with school news, announcements, achievements, and upcoming events."
   keywords="school news, school events, education updates"
-  url="https://royalgemschool.com/blog"
+  url="https://www.royalgemschools.com/blog"
 />
       <Navbar />
 

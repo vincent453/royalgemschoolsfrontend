@@ -12,7 +12,7 @@ export default function EducationalServices() {
         title="Royal Gem Educational Services"
         description="Royal Gem Educational Services provides bespoke teacher training, mathematical literacy programmes, school establishment consultancy, and free training initiatives."
         keywords="Royal Gem Educational Services, teacher training Nigeria, mathematical literacy, school consultancy"
-        url="https://royalgemschool.com/educational-services"
+        url="https://www.royalgemschools.com/educational-services"
       />
       <div className="overflow-x-hidden">
         <Navbar />

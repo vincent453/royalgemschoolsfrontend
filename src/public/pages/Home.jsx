@@ -18,6 +18,9 @@ import Facilities from "../components/layout/Facilities"
 import SEO from "../components/layout/SEO"
 import { Helmet } from "react-helmet-async"
 import { Link } from "react-router-dom"
+import homeHeroImage from "../../assets/img/homebg.png"
+
+const homeHeroImageUrl = new URL(homeHeroImage, "https://www.royalgemschools.com").href
 
 const Home = () => {
   useEffect(() => {
@@ -36,8 +39,11 @@ const Home = () => {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "School",
-            name: "Royal Gem School",
+            name: "Royal Gem Mathematical School",
+            alternateName: "Royal Gem Schools",
             url: "https://www.royalgemschools.com",
+            description: "Royal Gem Mathematical School offers nursery, primary and secondary education in Ikorodu, Lagos and Abuja, Nigeria.",
+            image: homeHeroImageUrl,
             telephone: "+2349065650959",
             address: {
               "@type": "PostalAddress",
@@ -50,11 +56,12 @@ const Home = () => {
       </Helmet>
 
 <SEO
-  title="Royal Gem School | Quality Education for Future Leaders"
-  description="Royal Gem School provides quality nursery, primary, and secondary education with experienced teachers, modern learning facilities, and a nurturing environment."
-  keywords="Royal Gem School, school in Nigeria, nursery school, primary school, secondary school, quality education, admission"
-  image="https://www.royalgemschools.com/seo-image.jpg"
-  url="https://www.royalgemschools.com"
+  title="Royal Gem Mathematical School | Ikorodu & Abuja"
+  description="Discover Royal Gem Mathematical School, offering nursery, primary and secondary education in Ikorodu, Lagos and Abuja, Nigeria. Explore admissions and school life."
+  keywords="Royal Gem Mathematical School, Royal Gem Schools, nursery school Ikorodu, primary school Ikorodu, secondary school Abuja, school admissions Nigeria"
+  image={homeHeroImage}
+  imageAlt="Royal Gem Mathematical School homepage image"
+  url="https://www.royalgemschools.com/"
 />
     <div className="overflow-x-hidden">
       <Navbar />
