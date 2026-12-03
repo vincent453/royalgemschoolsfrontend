@@ -247,7 +247,7 @@ export default function BellaReportCard() {
             <p>TOTAL SCORE: {result.totalScore ?? ""}</p>
             <p>FINAL AVERAGE: {result.average ?? ""}</p>
             <p>CLASS AVERAGE: {result.classAverage ?? ""}</p>
-            <p>GRADE: {finalGrade}</p>
+            <p>FINAL GRADE: {finalGrade}</p>
           </div>
           <div className="px-2 py-1">
             <p>AGE: {getAge(student.dateOfBirth)}</p>

@@ -393,7 +393,7 @@ export default function FinalizeResult() {
                             <div key={r._id}
                               className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr] gap-3 px-6 py-3 items-center">
                               <p className="font-dm-sans font-semibold text-gray-700 text-sm">{r.subject}</p>
-                              {[r.cwk, r.hwk, r.ca1, r.ca2, r.exam].map((v, i) => (
+                              {[r.cf, r.hwk, r.ca1, r.ca2, r.exam].map((v, i) => (
                                 <span key={i} className="font-dm-sans text-sm text-gray-600 text-center md:text-left">{v}</span>
                               ))}
                               <span className="font-jost font-bold text-gray-800">{r.total}</span>
