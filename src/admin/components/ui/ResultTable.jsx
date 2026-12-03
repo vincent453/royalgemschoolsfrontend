@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { RESULTS_API } from "../../services/resultsApi";
 
 const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/view" }) => {
   const [results,     setResults]     = useState([]);
@@ -14,7 +15,7 @@ const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/
   useEffect(() => {
     let active = true;
     const token = localStorage.getItem("token");
-    fetch("https://royalgemschoolsbackend.vercel.app/api/results", {
+    fetch(RESULTS_API, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (response) => {
@@ -32,7 +33,7 @@ const ResultTable = ({ isReadOnly = false, resultViewBasePath = "/admin/results/
     if (!window.confirm("Are you sure you want to delete this result?")) return;
     try {
       const token = localStorage.getItem("token");
-      const res   = await fetch(`https://royalgemschoolsbackend.vercel.app/api/results/${id}`, {
+      const res   = await fetch(`${RESULTS_API}/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

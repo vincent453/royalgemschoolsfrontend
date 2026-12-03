@@ -4,8 +4,7 @@ import { FaArrowLeft, FaPlus, FaSave, FaTrash } from "react-icons/fa";
 import { getDispositionRatingLabel } from "../utils/dispositionRatings";
 import Slidebar from "../components/layout/Slidebar";
 import Topbar from "../components/layout/Topbar";
-
-const API = import.meta.env.VITE_API_URL ?? "https://royalgemschoolsbackend.vercel.app";
+import { RESULTS_API } from "../services/resultsApi";
 const SCORE_FIELDS = [
   { key: "hwk", label: "HWK", max: 10 },
   { key: "cf", label: "CF", max: 10 },
@@ -111,7 +110,7 @@ export default function EditResult() {
     let active = true;
     const token = localStorage.getItem("token");
     const request = token
-      ? fetch(`${API}/api/results/by-id/${encodeURIComponent(id)}`, {
+      ? fetch(`${RESULTS_API}/by-id/${encodeURIComponent(id)}`, {
           headers: { Authorization: `Bearer ${token}` },
         })
       : Promise.reject(new Error("Your staff session has expired. Please sign in again."));
@@ -188,7 +187,7 @@ export default function EditResult() {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`${API}/api/results/by-id/${encodeURIComponent(id)}`, {
+      const response = await fetch(`${RESULTS_API}/by-id/${encodeURIComponent(id)}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
