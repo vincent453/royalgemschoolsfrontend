@@ -127,7 +127,9 @@ export default function Admissions() {
               <svg width="14" height="14" fill="#f056f0" viewBox="0 0 24 24">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z" />
               </svg>
-              2026/2027 Admissions — Enquiries Open
+              {admissionSettings?.session
+                ? `${admissionSettings.session} Admissions — Enquiries Open`
+                : 'Admissions — Enquiries Open'}
             </span>
           </div>
 
