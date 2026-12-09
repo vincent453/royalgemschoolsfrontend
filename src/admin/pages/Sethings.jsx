@@ -308,7 +308,6 @@ const SchoolInfoTab = () => {
               ))}
             </div>
           </div>
-        </div>
         </>
       )}
       <SaveButton loading={saveAsync.loading} />
