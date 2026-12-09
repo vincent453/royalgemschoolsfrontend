@@ -6,6 +6,16 @@ import Navbar from '../components/layout/Navbar'
 import bg from '../../assets/img/musicclass.jpeg'
 import SEO from '../components/layout/SEO'
 
+const API = import.meta.env.VITE_API_URL || 'https://royalgemschoolsbackend.vercel.app'
+
+const formatAdmissionDate = (value) => {
+  if (!value) return 'To be announced'
+  const date = new Date(`${value}T00:00:00`)
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
 const Sparkle = ({ size = 16, color = '#f056f0', style = {} }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={style}>
     <path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z" />
@@ -59,9 +69,22 @@ const faqs = [
 export default function Admissions() {
   const faqRefs = useRef([])
   const [openFaq, setOpenFaq] = useState(null)
+  const [admissionSettings, setAdmissionSettings] = useState(null)
   useEffect(() => {
     AOS.init({ duration: 800, easing: 'ease-in-out', once: true, offset: 80 })
     faqRefs.current.forEach(r => { if (r) r.style.maxHeight = '0px' })
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch(`${API}/api/settings/school/admissions`)
+      .then((response) => {
+        if (!response.ok) throw new Error('Unable to load admission dates')
+        return response.json()
+      })
+      .then((data) => { if (active) setAdmissionSettings(data) })
+      .catch(() => { if (active) setAdmissionSettings({}) })
+    return () => { active = false }
   }, [])
 
   const toggleFaq = (i) => {
@@ -86,7 +109,7 @@ export default function Admissions() {
 
       {/* ── Hero ── */}
       <div
-        className="relative isolate flex flex-col items-center justify-evenly overflow-hidden px-5 py-16 text-center sm:px-8 md:py-20"
+        className="relative isolate flex min-h-[560px] flex-col items-center justify-center overflow-hidden px-5 py-20 text-center sm:px-8 md:py-24"
         style={{ backgroundImage: `url(${bg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         <div aria-hidden="true" className="absolute inset-0 z-0 bg-gradient-to-r from-[#24152d]/95 via-[#24152d]/82 to-[#24152d]/55" />
@@ -110,7 +133,7 @@ export default function Admissions() {
 
           {/* Heading */}
           <div data-aos="fade-up" data-aos-delay="100">
-            <h1 className="mb-5 font-jost text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mb-5 font-jost text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
               Begin Your Child's<br />
               <span className="text-[#f056f0]">Extraordinary Journey</span>
             </h1>
@@ -118,7 +141,7 @@ export default function Admissions() {
 
           {/* Subtext */}
           <div data-aos="fade-up" data-aos-delay="200">
-            <p className="text-white text-sm sm:text-base leading-relaxed mb-9 max-w-xl mx-auto">
+            <p className="mx-auto mb-9 max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow sm:text-lg">
               Royal Gem Schools offers Early Years, Primary and Secondary education in Ikorodu and Abuja, with academic excellence, strong values, creativity and practical skills at its foundation.
             </p>
           </div>
@@ -223,11 +246,13 @@ export default function Admissions() {
         >
           <div data-aos="fade-right" data-aos-delay="100" className="flex-1">
             <Sparkle size={14} color="#f7a5f2" style={{ marginBottom: 12 }} />
-            <h2 className="mb-2 font-jost text-2xl font-bold text-white sm:text-3xl">2026/2027 Admissions</h2>
-            <p className="text-sm text-white/75 max-w-sm leading-relaxed">
+            <h2 className="mb-2 font-jost text-2xl font-extrabold text-white sm:text-3xl">
+              {admissionSettings?.session ? `${admissionSettings.session} Admissions` : 'Admissions'}
+            </h2>
+            <p className="max-w-sm text-sm font-medium leading-relaxed text-white/85">
               Mark your calendar — don't miss the application windows for each term of the new academic year.
             </p>
-            <p className="mt-4 text-sm text-white/85 leading-relaxed max-w-lg">
+            <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-white/90">
               Royal Gem Mathematical Schools continuously admits learners across various levels, provided they meet the entry requirements and demonstrate readiness to align with the school's academic and operational standards.
               <br /><br />
               Enrollment for each academic session remains open throughout the year, as we remain committed to nurturing excellence and helping every learner flourish academically and morally.
@@ -236,20 +261,20 @@ export default function Admissions() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto">
             {[
-              { label: 'Term 1 Opens', val: '1 July 2026' },
-              { label: 'Term 1 Closes', val: '15 Aug 2026' },
-              { label: 'Term 2 Opens', val: '3 Nov 2026' },
-              { label: 'Term 2 Closes', val: '10 Dec 2026' },
-              { label: 'Resumption', val: '8 Sep 2026' },
+              { label: 'Term 1 Opens', val: formatAdmissionDate(admissionSettings?.admissionTerm1Opens) },
+              { label: 'Term 1 Closes', val: formatAdmissionDate(admissionSettings?.admissionTerm1Closes) },
+              { label: 'Term 2 Opens', val: formatAdmissionDate(admissionSettings?.admissionTerm2Opens) },
+              { label: 'Term 2 Closes', val: formatAdmissionDate(admissionSettings?.admissionTerm2Closes) },
+              { label: 'Resumption', val: formatAdmissionDate(admissionSettings?.admissionResumptionDate) },
             ].map((d, i) => (
               <div
                 key={d.label}
-                className="rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-4 text-center"
+                className="rounded-xl border border-white/20 bg-white/10 px-4 py-4 text-center shadow-sm backdrop-blur-sm"
                 data-aos="flip-up"
                 data-aos-delay={100 + i * 80}
               >
-                <div className="text-[11px] text-white/65 uppercase tracking-wide">{d.label}</div>
-                <div className="mt-1 font-jost text-base font-bold text-white">{d.val}</div>
+                <div className="text-[11px] font-bold uppercase text-white/75">{d.label}</div>
+                <div className="mt-1 font-jost text-base font-extrabold text-white">{d.val}</div>
               </div>
             ))}
           </div>

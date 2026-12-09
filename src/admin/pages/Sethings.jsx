@@ -261,28 +261,53 @@ const SchoolInfoTab = () => {
       </div>
 
       {school && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            { key: "schoolName", label: "School Name",     span: 2 },
-            { key: "tagline",    label: "Tagline / Motto", span: 2 },
-            { key: "email",      label: "Email",           type: "email" },
-            { key: "phone",      label: "Phone" },
-            { key: "address",    label: "Address (Lagos)" },
-            { key: "address2",   label: "Address (Abuja)" },
-            { key: "website",    label: "Website" },
-            { key: "session",    label: "Current Session", placeholder: "e.g. 2024/2025" },
-          ].map(({ key, label, span, type = "text", placeholder }) => (
-            <div key={key} className={span === 2 ? "sm:col-span-2" : ""}>
-              <label className={labelClass}>{label}</label>
-              <input
-                type={type}
-                value={school[key] ?? ""}
-                placeholder={placeholder}
-                onChange={(e) => setSchool({ ...school, [key]: e.target.value })}
-                className={inputClass}
-              />
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { key: "schoolName", label: "School Name",     span: 2 },
+              { key: "tagline",    label: "Tagline / Motto", span: 2 },
+              { key: "email",      label: "Email",           type: "email" },
+              { key: "phone",      label: "Phone" },
+              { key: "address",    label: "Address (Lagos)" },
+              { key: "address2",   label: "Address (Abuja)" },
+              { key: "website",    label: "Website" },
+              { key: "session",    label: "Current Session", placeholder: "e.g. 2026/2027" },
+            ].map(({ key, label, span, type = "text", placeholder }) => (
+              <div key={key} className={span === 2 ? "sm:col-span-2" : ""}>
+                <label className={labelClass}>{label}</label>
+                <input
+                  type={type}
+                  value={school[key] ?? ""}
+                  placeholder={placeholder}
+                  onChange={(e) => setSchool({ ...school, [key]: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-gray-100 pt-5">
+            <h3 className="font-jost font-bold text-gray-800 text-base mb-4">Admission Term Dates</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { key: "admissionTerm1Opens", label: "Term 1 Opens" },
+                { key: "admissionTerm1Closes", label: "Term 1 Closes" },
+                { key: "admissionTerm2Opens", label: "Term 2 Opens" },
+                { key: "admissionTerm2Closes", label: "Term 2 Closes" },
+                { key: "admissionResumptionDate", label: "Resumption Date" },
+              ].map(({ key, label }) => (
+                <div key={key}>
+                  <label className={labelClass}>{label}</label>
+                  <input
+                    type="date"
+                    value={school[key] ?? ""}
+                    onChange={(e) => setSchool({ ...school, [key]: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       )}
       <SaveButton loading={saveAsync.loading} />
