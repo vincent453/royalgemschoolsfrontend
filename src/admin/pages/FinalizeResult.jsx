@@ -18,6 +18,19 @@ const PSYCHOMOTOR = [
 const INCLUSIVE = [
   "Circle Time", "Reading", "Inclusive Learning Activities",
 ];
+const IKORODU_CLASSES = new Set([
+  "nursery 1", "nursery 2", "nursery 3",
+  "primary 1", "primary 2", "primary 3", "primary 4", "primary 5",
+]);
+
+const isIkoroduClass = (classLevel) => {
+  const normalizedClass = String(classLevel ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/^nursery one$/, "nursery 1");
+  return IKORODU_CLASSES.has(normalizedClass);
+};
 
 const ratingColor = (r) => {
   if (r >= 5) return "bg-emerald-500";
@@ -72,6 +85,7 @@ export default function FinalizeResult() {
   const [teacherRemark,  setTeacherRemark]  = useState("");
   const [headRemark,     setHeadRemark]     = useState("");
   const [nextTermBegins, setNextTermBegins] = useState("");
+  const [useIkoroduLogo, setUseIkoroduLogo] = useState(false);
 
   // UI
   const [saving, setSaving]   = useState(false);
@@ -134,6 +148,7 @@ export default function FinalizeResult() {
 
     setSelectedStudent(student);
     setClassLevel(selectedClassLevel);
+    setUseIkoroduLogo(isIkoroduClass(selectedClassLevel));
     setTerm(selectedTerm);
     setSession(selectedSession);
     setSubjectResults([]);
@@ -186,6 +201,7 @@ export default function FinalizeResult() {
           studentId:               selectedStudent._id,
           term,
           session,
+          useIkoroduLogo,
           timesSchoolOpened:       Number(attendance.timesSchoolOpened)       || 0,
           timesPresent:            Number(attendance.timesPresent)            || 0,
           numberOfStudentsInClass: Number(attendance.numberOfStudentsInClass) || 0,
@@ -345,6 +361,16 @@ export default function FinalizeResult() {
                     </span>
                   )}
                 </div>
+
+                <label className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-5 py-4 font-dm-sans text-sm text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={useIkoroduLogo}
+                    onChange={(e) => setUseIkoroduLogo(e.target.checked)}
+                    className="h-4 w-4 accent-[#b00080]"
+                  />
+                  <span>Use Ikorodu result-sheet logo</span>
+                </label>
 
                 {/* Missing subjects warning */}
                 {missingSubjects.length > 0 && (

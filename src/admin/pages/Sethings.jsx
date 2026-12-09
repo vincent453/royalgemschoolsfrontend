@@ -8,7 +8,7 @@ import {
   FaBlog,
 } from "react-icons/fa";
 import {
-  fetchSchoolInfo, updateSchoolInfo, uploadSchoolLogo, uploadSchoolStampSignature,
+  fetchSchoolInfo, updateSchoolInfo, uploadSchoolLogo, uploadIkoroduLogo, uploadSchoolStampSignature,
   fetchAccount, updateAccount, changePassword, uploadAvatar,
 } from "../services/sethingsApi";
 
@@ -77,10 +77,12 @@ const SchoolInfoTab = () => {
   const fetchAsync = useAsync();
   const saveAsync  = useAsync();
   const logoAsync  = useAsync();
+  const ikoroduLogoAsync = useAsync();
   const stampAsync = useAsync();
 
   const [school, setSchool]   = useState(null);
   const [preview, setPreview] = useState(null);
+  const [ikoroduLogoPreview, setIkoroduLogoPreview] = useState(null);
   const [stampPreview, setStampPreview] = useState(null);
   const [toast, setToast]     = useState("");
 
@@ -89,6 +91,7 @@ const SchoolInfoTab = () => {
       const data = await fetchSchoolInfo();
       setSchool(data);
       if (data.logo) setPreview(data.logo);
+      if (data.ikoroduLogo) setIkoroduLogoPreview(data.ikoroduLogo);
       if (data.stampSignature) setStampPreview(data.stampSignature);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,6 +110,20 @@ const SchoolInfoTab = () => {
       showToast("Logo updated!");
     } catch {
       setPreview(school?.logo ?? null);
+    }
+  };
+
+  const handleIkoroduLogo = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setIkoroduLogoPreview(URL.createObjectURL(file));
+    try {
+      const { logoUrl } = await ikoroduLogoAsync.run(() => uploadIkoroduLogo(file));
+      setSchool((prev) => ({ ...prev, ikoroduLogo: logoUrl }));
+      setIkoroduLogoPreview(logoUrl);
+      showToast("Ikorodu result logo updated!");
+    } catch {
+      setIkoroduLogoPreview(school?.ikoroduLogo ?? null);
     }
   };
 
@@ -160,7 +177,7 @@ const SchoolInfoTab = () => {
         School Information
       </h2>
       <SuccessBanner message={toast} />
-      <ErrorBanner   message={fetchAsync.error ?? saveAsync.error ?? logoAsync.error ?? stampAsync.error} />
+      <ErrorBanner   message={fetchAsync.error ?? saveAsync.error ?? logoAsync.error ?? ikoroduLogoAsync.error ?? stampAsync.error} />
 
       <div className="flex items-center gap-5">
         <div className="relative w-20 h-20 rounded-full bg-gray-100
@@ -186,6 +203,33 @@ const SchoolInfoTab = () => {
           </label>
           {logoAsync.error && <p className="font-dm-sans text-xs text-red-500 mt-1">{logoAsync.error}</p>}
           <p className="font-dm-sans text-xs text-gray-400 mt-2">PNG, JPG up to 2 MB</p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-5 border-t border-gray-100 pt-5">
+        <div className="relative w-20 h-20 rounded-lg bg-gray-100
+                        border-2 border-[#f056f0]/20 overflow-hidden shrink-0">
+          {ikoroduLogoPreview
+            ? <img src={ikoroduLogoPreview} alt="Ikorodu result-sheet logo" className="w-full h-full object-contain" />
+            : <div className="w-full h-full flex items-center justify-center">
+                <FaSchool className="text-gray-300 text-3xl" />
+              </div>}
+          <label htmlFor="ikorodu-logo"
+            className="absolute inset-0 bg-black/40 flex items-center justify-center
+                       opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer">
+            {ikoroduLogoAsync.loading ? <FaSpinner className="text-white animate-spin" /> : <FaCamera className="text-white" />}
+          </label>
+        </div>
+        <input id="ikorodu-logo" type="file" accept="image/*" onChange={handleIkoroduLogo} className="hidden" />
+        <div>
+          <p className="font-dm-sans text-sm font-semibold text-gray-700">Ikorodu Result-Sheet Logo</p>
+          <label htmlFor="ikorodu-logo"
+            className="inline-block mt-2 font-dm-sans text-xs font-semibold px-4 py-2 rounded-full
+                       bg-[#f056f0] text-white cursor-pointer hover:bg-[#525fe1]
+                       transition-colors duration-300">
+            {ikoroduLogoAsync.loading ? "Uploading…" : "Upload Ikorodu Logo"}
+          </label>
+          <p className="font-dm-sans text-xs text-gray-400 mt-2">Used for Nursery 1–3 and Primary 1–5 result sheets.</p>
         </div>
       </div>
 

@@ -62,6 +62,18 @@ function formatSubjectRemark(remark) {
   return /^v\.?\s*good$/i.test(value) ? "VERY GOOD" : value.toUpperCase();
 }
 
+function usesIkoroduLogo(classLevel) {
+  const normalizedClass = String(classLevel ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/^nursery one$/, "nursery 1");
+  return new Set([
+    "nursery 1", "nursery 2", "nursery 3",
+    "primary 1", "primary 2", "primary 3", "primary 4", "primary 5",
+  ]).has(normalizedClass);
+}
+
 export default function BellaReportCard() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -69,6 +81,7 @@ export default function BellaReportCard() {
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
   const [stampSignature, setStampSignature] = useState("");
+  const [ikoroduLogo, setIkoroduLogo] = useState("");
   const [brandingLoading, setBrandingLoading] = useState(true);
   const [brandingError, setBrandingError] = useState("");
 
@@ -102,7 +115,10 @@ export default function BellaReportCard() {
         return res.json();
       })
       .then((settings) => {
-        if (active) setStampSignature(settings.stampSignature ?? "");
+        if (active) {
+          setStampSignature(settings.stampSignature ?? "");
+          setIkoroduLogo(settings.ikoroduLogo ?? "");
+        }
       })
       .catch((err) => {
         if (active) setBrandingError(err.message);
@@ -160,6 +176,8 @@ export default function BellaReportCard() {
   // ── Destructure — matches the shape from resultController & resultModel ──
   const student  = result.student ?? {};
   const subjects = result.subjects ?? [];
+  const shouldUseIkoroduLogo = result.useIkoroduLogo ?? usesIkoroduLogo(student.classLevel);
+  const reportLogo = shouldUseIkoroduLogo && ikoroduLogo ? ikoroduLogo : logo;
 
   // Dispositions — backend stores as { label, rating }
   const affective   = result.affectiveDispositions      ?? [];
@@ -194,6 +212,10 @@ export default function BellaReportCard() {
   // Student name — backend populates either `name` (single field) or firstName/lastName
   const studentName = student.name
     ?? `${student.firstName ?? ""} ${student.lastName ?? ""}`.trim();
+  const studentGender = String(student.gender ?? "")
+    .trim()
+    .toUpperCase();
+  const studentClass = String(student.classLevel ?? "").toUpperCase();
 
   return (
     <div className="min-h-screen bg-gray-100 px-2 py-6 print:bg-white print:p-0">
@@ -225,12 +247,12 @@ export default function BellaReportCard() {
         style={{ width: "760px", fontFamily: "Arial, sans-serif", color: "#111" }}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[150px] z-0 flex items-center justify-center overflow-hidden">
-          <img src={logo} alt="" className="w-[88%] rotate-[-18deg] opacity-[0.12]" />
+          <img src={reportLogo} alt="" className="w-[88%] rotate-[-18deg] opacity-[0.12]" />
         </div>
         <div className="relative z-10">
         <header className="grid grid-cols-[17%_1fr_13%] border-b border-black">
           <div className="flex items-center justify-center border-r border-black p-1">
-            <img src={logo} alt="Royal Gem Mathematical Schools logo" className="h-[78px] w-full object-contain" />
+            <img src={reportLogo} alt="Royal Gem Mathematical Schools logo" className="h-[78px] w-full object-contain" />
           </div>
           <div className="text-center">
             <h1 className="bg-[#b00080] px-1 py-1 text-[20px] font-black leading-tight text-white">
@@ -258,7 +280,7 @@ export default function BellaReportCard() {
           <div className="border-r border-black px-2 py-1">
             <p>NAME: {studentName}</p>
             <p>ADMISSION NO: {student.regNumber ?? student.admissionNo ?? ""}</p>
-            <p>CLASS: {student.classLevel ?? ""}</p>
+            <p>CLASS: {studentClass}</p>
             <p>NO. IN CLASS: {result.numberOfStudentsInClass ?? ""}</p>
           </div>
           <div className="border-r border-black px-2 py-1">
@@ -269,7 +291,7 @@ export default function BellaReportCard() {
           </div>
           <div className="px-2 py-1">
             <p>AGE: {getAge(student.dateOfBirth)}</p>
-            <p>SEX: {student.gender ?? ""}</p>
+            <p>SEX: {studentGender}</p>
             <p>TIMES SCHOOL OPENED: {result.timesSchoolOpened ?? ""} TIME(S)</p>
             <p>PRESENT: {result.timesPresent ?? ""}</p>
           </div>

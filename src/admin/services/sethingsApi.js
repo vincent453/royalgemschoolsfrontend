@@ -42,6 +42,12 @@ export const uploadSchoolLogo = (file) => {
   return request("/settings/school/logo", { method: "POST", body: fd });
 };
 
+export const uploadIkoroduLogo = (file) => {
+  const fd = new FormData();
+  fd.append("logo", file);
+  return request("/settings/school/ikorodu-logo", { method: "POST", body: fd });
+};
+
 export const uploadSchoolStampSignature = (file) => {
   const fd = new FormData();
   fd.append("stampSignature", file);
