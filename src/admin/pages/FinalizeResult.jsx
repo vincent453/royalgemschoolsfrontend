@@ -41,12 +41,12 @@ const ratingColor = (r) => {
 };
 
 const gradeInfo = (total) => {
-  if (total >= 85) return { grade: "A", remark: "Excellent", color: "text-emerald-600", bg: "bg-emerald-50" };
-  if (total >= 70) return { grade: "B", remark: "V.Good",    color: "text-blue-600",    bg: "bg-blue-50"    };
-  if (total >= 60) return { grade: "C", remark: "Good",      color: "text-indigo-500",  bg: "bg-indigo-50"  };
-  if (total >= 50) return { grade: "D", remark: "Fair",      color: "text-amber-500",   bg: "bg-amber-50"   };
-  if (total >= 40) return { grade: "E", remark: "Poor",      color: "text-orange-500",  bg: "bg-orange-50"  };
-  return              { grade: "F", remark: "Fail",      color: "text-red-500",     bg: "bg-red-50"     };
+  if (total >= 85) return { grade: "A", remark: "EXCELLENT", color: "text-emerald-600", bg: "bg-emerald-50" };
+  if (total >= 70) return { grade: "B", remark: "VERY GOOD", color: "text-blue-600",    bg: "bg-blue-50"    };
+  if (total >= 60) return { grade: "C", remark: "GOOD",      color: "text-indigo-500",  bg: "bg-indigo-50"  };
+  if (total >= 50) return { grade: "D", remark: "AVERAGE",  color: "text-amber-500",   bg: "bg-amber-50"   };
+  if (total >= 40) return { grade: "E", remark: "FAIR",     color: "text-orange-500",  bg: "bg-orange-50"  };
+  return              { grade: "F", remark: "POOR",     color: "text-red-500",     bg: "bg-red-50"     };
 };
 
 // Build default disposition arrays

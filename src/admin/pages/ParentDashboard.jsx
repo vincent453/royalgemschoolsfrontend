@@ -93,7 +93,7 @@ export default function ParentDashboard() {
 
   const gradeColor = (avg) => {
     const n = Number(avg);
-    if (n >= 80) return "text-green-600";
+    if (n >= 85) return "text-green-600";
     if (n >= 60) return "text-blue-600";
     if (n >= 40) return "text-orange-500";
     return "text-red-500";

@@ -86,7 +86,7 @@ export default function StudentDashboard() {
 
   const gradeColor = (avg) => {
     const n = Number(avg);
-    if (n >= 80) return "text-green-600";
+    if (n >= 85) return "text-green-600";
     if (n >= 60) return "text-blue-600";
     if (n >= 40) return "text-orange-500";
     return "text-red-500";
@@ -94,7 +94,7 @@ export default function StudentDashboard() {
 
   const getFinalGrade = (avg) => {
     const n = Number(avg);
-    if (n >= 80) return "A";
+    if (n >= 85) return "A";
     if (n >= 70) return "B";
     if (n >= 60) return "C";
     if (n >= 50) return "D";

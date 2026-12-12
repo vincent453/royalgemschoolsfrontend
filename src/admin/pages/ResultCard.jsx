@@ -59,7 +59,14 @@ function getFinalRemark(avg) {
 
 function formatSubjectRemark(remark) {
   const value = String(remark ?? "").trim();
-  return /^v\.?\s*good$/i.test(value) ? "VERY GOOD" : value.toUpperCase();
+  if (/^v\.?\s*good$/i.test(value)) return "VERY GOOD";
+  if (/^excellent$/i.test(value)) return "EXCELLENT";
+  if (/^good$/i.test(value)) return "GOOD";
+  if (/^average|fair|poor|fail$/i.test(value)) {
+    if (/^fail$/i.test(value)) return "POOR";
+    return value.toUpperCase();
+  }
+  return value.toUpperCase();
 }
 
 function usesIkoroduLogo(classLevel) {
