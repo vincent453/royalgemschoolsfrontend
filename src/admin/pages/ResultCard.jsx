@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import logo from "../../assets/img/logo.png";
+import abujaLogo from "../../assets/img/abuja-result-logo.jpg";
 import signature from "../../assets/img/signature.jpeg";
 import CumulativeAnalysis from "../components/ui/CumulativeAnalysis";
 
@@ -184,7 +184,7 @@ export default function BellaReportCard() {
   const student  = result.student ?? {};
   const subjects = result.subjects ?? [];
   const shouldUseIkoroduLogo = result.useIkoroduLogo ?? usesIkoroduLogo(student.classLevel);
-  const reportLogo = shouldUseIkoroduLogo && ikoroduLogo ? ikoroduLogo : logo;
+  const reportLogo = shouldUseIkoroduLogo && ikoroduLogo ? ikoroduLogo : abujaLogo;
 
   // Dispositions — backend stores as { label, rating }
   const affective   = result.affectiveDispositions      ?? [];
