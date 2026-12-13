@@ -259,7 +259,7 @@ export default function BellaReportCard() {
         <div className="relative z-10">
         <header className="grid grid-cols-[17%_1fr_13%] border-b border-black">
           <div className="flex items-center justify-center border-r border-black p-1">
-            <img src={reportLogo} alt="Royal Gem Mathematical Schools logo" className="h-[78px] w-full object-contain" />
+            <img src={reportLogo} alt="Royal Gem Mathematical Schools logo" className="h-full max-h-[104px] w-full object-contain" />
           </div>
           <div className="text-center">
             <h1 className="bg-[#b00080] px-1 py-1 text-[20px] font-black leading-tight text-white">
