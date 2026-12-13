@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import abujaLogo from "../../assets/img/abuja-result-logo.jpg";
+import abujaLogo from "../../assets/img/abuja-result-logo.png";
 import signature from "../../assets/img/signature.jpeg";
 import CumulativeAnalysis from "../components/ui/CumulativeAnalysis";
 
